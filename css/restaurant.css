@@ -26,3 +26,8 @@ body.resto { background: #120c08; }
 .offre p { opacity: .75; font-size: .92rem; }
 footer { padding: 2.5rem 1rem; border-top: 1px solid rgba(216,178,90,.25); opacity: .9; }
 footer p { margin: .3rem 0; }
+.banner .chef { text-align: center; margin-left: 1rem; }
+.banner .chef img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; display: block; margin: 0 auto .4rem; }
+.banner .chef small { display: block; opacity: .8; font-size: .75rem; }
+.banner .chef b { color: #fff; }
+.banner .chef.nophoto img { display: none; }

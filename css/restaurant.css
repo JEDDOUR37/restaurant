@@ -27,7 +27,8 @@ body.resto { background: #120c08; }
 footer { padding: 2.5rem 1rem; border-top: 1px solid rgba(216,178,90,.25); opacity: .9; }
 footer p { margin: .3rem 0; }
 .banner .chef { text-align: center; margin-left: 1rem; }
-.banner .chef img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; display: block; margin: 0 auto .4rem; }
+.banner .chef img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; display: block; margin: 0 auto .4rem; }
 .banner .chef small { display: block; opacity: .8; font-size: .75rem; }
+.chefemoji { font-size: 1.8rem; margin-bottom: .3rem; width: 170px;height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff3c4; margin: 0 auto .4rem; }
 .banner .chef b { color: #fff; }
 .banner .chef.nophoto img { display: none; }

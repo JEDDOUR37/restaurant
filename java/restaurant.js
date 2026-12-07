@@ -219,7 +219,7 @@ function showOrderQR(orderId, total) {
 }
 
 // ================= 6. WHATSAPP =================
-const WHATSAPP_NUMBER = "212600000000"; // ⚠️ 7ot nmra dyalek b 212 bla 0 w bla +
+const WHATSAPP_NUMBER = "212643326298"; 
 
 function sendWhatsApp(text) {
   window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");

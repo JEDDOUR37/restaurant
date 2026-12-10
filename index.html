@@ -102,10 +102,10 @@ body{min-height:100vh;background:linear-gradient(#05060f 0%,#14122a 45%,#2a1a14 
 <a id="enter" href="restaurant.html">Entrer au restaurant</a>
 
 <script>
-// [id, code ISO du drapeau, emoji de secours]
+// [id intro, code ISO du drapeau, emoji de secours, id dans restaurant.html]
 const PAYS = [
-  ["morocco","ma","🇲🇦"],["italy","it","🇮🇹"],["france","fr","🇫🇷"],["china","cn","🇨🇳"],
-  ["india","in","🇮🇳"],["mexico","mx","🇲🇽"],["japan","jp","🇯🇵"],["turkey","tr","🇹🇷"]
+  ["morocco","ma","🇲🇦","maroc"],["italy","it","🇮🇹","italie"],["france","fr","🇫🇷","france"],["china","cn","🇨🇳","chine"],
+  ["india","in","🇮🇳","inde"],["mexico","mx","🇲🇽","mexique"],["japan","jp","🇯🇵","japon"],["turkey","tr","🇹🇷","turquie"]
 ];
 // ===== LANGUES: zid wla bddel hna =====
 const I18N = {
@@ -128,7 +128,8 @@ function applyLang(){
   en.textContent = t.enter; en.href = "restaurant.html?lang=" + lang;
   document.querySelectorAll(".c").forEach(function(a){
     a.querySelector(".n").textContent = t[a.dataset.id];
-    a.href = "restaurant.html?pays=" + a.dataset.id + "&lang=" + lang;
+    // ?c= = nfs l'smiya li katsta3mlha restaurant.html  (maroc, italie, ...)
+    a.href = "restaurant.html?c=" + a.dataset.rid + "&lang=" + lang + "#carte";
   });
   const dir = lang === "ar" ? "rtl" : "ltr";
   ["hint","countries","enter"].forEach(function(id){ document.getElementById(id).dir = dir; });
@@ -244,6 +245,7 @@ resto.addEventListener("click", function(){
       const a = document.createElement("a");
       a.className = "c";
       a.dataset.id = p[0];
+      a.dataset.rid = p[3];
       a.innerHTML = '<img src="https://flagcdn.com/w80/' + p[1] + '.png" alt="" width="56" height="38">' + '<span class="n"></span>';
       a.querySelector("img").onerror = function(){ this.outerHTML = '<span style="font-size:38px">' + p[2] + '</span>'; };
       wrap.appendChild(a);
@@ -262,6 +264,7 @@ resto.addEventListener("click", function(){
       reduce ? 0 : PAYS.length*170 + 900);
   }, reduce ? 0 : 1100);
 });
+
 </script>
 </body>
 </html>

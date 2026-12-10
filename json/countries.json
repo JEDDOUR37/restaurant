@@ -1,42 +1,833 @@
 [
-  {"id":"maroc","nom":"Maroc","code":"ma","couleur":"#c1272d","slogan":"La table des mille et une saveurs","plats":[
-    {"nom":"Tajine d'agneau aux pruneaux","emoji":"🍲","desc":"Mijoté lentement, amandes et miel.","prix":90},
-    {"nom":"Couscous royal","emoji":"🥘","desc":"Semoule, légumes, agneau, poulet et merguez.","prix":85},
-    {"nom":"Pastilla au poulet","emoji":"🥧","desc":"Feuilletée, sucrée-salée, cannelle.","prix":70},
-    {"nom":"Harira","emoji":"🍵","desc":"Soupe traditionnelle, dattes et chebakia.","prix":30}]},
-  {"id":"italie","nom":"Italie","code":"it","couleur":"#1b8a3c","slogan":"La dolce vita dans l'assiette","plats":[
-    {"nom":"Pizza Margherita","emoji":"🍕","desc":"Tomate, mozzarella, basilic frais.","prix":65},
-    {"nom":"Lasagnes","emoji":"🍝","desc":"Bolognaise maison et béchamel gratinée.","prix":75},
-    {"nom":"Spaghetti Carbonara","emoji":"🍝","desc":"Œuf, pecorino, poivre noir.","prix":70},
-    {"nom":"Tiramisu","emoji":"🍰","desc":"Mascarpone, café et cacao.","prix":40}]},
-  {"id":"france","nom":"France","code":"fr","couleur":"#1e4fa3","slogan":"L'art de la grande cuisine","plats":[
-    {"nom":"Coq au vin","emoji":"🍗","desc":"Poulet mijoté au vin rouge.","prix":110},
-    {"nom":"Ratatouille","emoji":"🍆","desc":"Légumes du soleil confits.","prix":70},
-    {"nom":"Soupe à l'oignon","emoji":"🧅","desc":"Gratinée au fromage.","prix":50},
-    {"nom":"Crêpes Suzette","emoji":"🥞","desc":"Flambées à l'orange.","prix":45}]},
-  {"id":"chine","nom":"Chine","code":"cn","couleur":"#d71920","slogan":"Mille ans de saveurs","plats":[
-    {"nom":"Canard laqué","emoji":"🦆","desc":"Peau croustillante, crêpes et sauce hoisin.","prix":120},
-    {"nom":"Dim Sum","emoji":"🥟","desc":"Raviolis vapeur assortis.","prix":60},
-    {"nom":"Nouilles sautées","emoji":"🍜","desc":"Légumes, œuf et sauce soja.","prix":55},
-    {"nom":"Poulet Kung Pao","emoji":"🌶️","desc":"Piquant, cacahuètes grillées.","prix":75}]},
-  {"id":"japon","nom":"Japon","code":"jp","couleur":"#bc002d","slogan":"La précision du goût","plats":[
-    {"nom":"Sushi assortis","emoji":"🍣","desc":"Saumon, thon et crevette.","prix":100},
-    {"nom":"Ramen","emoji":"🍜","desc":"Bouillon riche, porc et œuf mariné.","prix":80},
-    {"nom":"Tempura","emoji":"🍤","desc":"Légumes et crevettes croustillants.","prix":75},
-    {"nom":"Takoyaki","emoji":"🐙","desc":"Boulettes de poulpe grillées.","prix":55}]},
-  {"id":"turquie","nom":"Turquie","code":"tr","couleur":"#e30a17","slogan":"Entre Orient et Occident","plats":[
-    {"nom":"Kebab Iskender","emoji":"🥙","desc":"Viande grillée, pain, yaourt et beurre.","prix":70},
-    {"nom":"Pide","emoji":"🫓","desc":"Pain en bateau garni.","prix":60},
-    {"nom":"Lahmacun","emoji":"🍕","desc":"Pizza turque fine à la viande.","prix":55},
-    {"nom":"Baklava","emoji":"🍯","desc":"Pistaches et miel.","prix":40}]},
-  {"id":"inde","nom":"Inde","code":"in","couleur":"#e8792b","slogan":"Un festival d'épices","plats":[
-    {"nom":"Poulet Tikka Masala","emoji":"🍛","desc":"Sauce crémeuse tomate-épices.","prix":85},
-    {"nom":"Biryani","emoji":"🍚","desc":"Riz basmati parfumé au poulet.","prix":80},
-    {"nom":"Naan au fromage","emoji":"🫓","desc":"Pain cuit au tandoor.","prix":25},
-    {"nom":"Samosas","emoji":"🥟","desc":"Légumes épicés, croustillants.","prix":35}]},
-  {"id":"mexique","nom":"Mexique","code":"mx","couleur":"#006847","slogan":"Fiesta dans l'assiette","plats":[
-    {"nom":"Tacos al pastor","emoji":"🌮","desc":"Porc mariné, ananas et coriandre.","prix":60},
-    {"nom":"Burrito","emoji":"🌯","desc":"Riz, haricots, poulet et fromage.","prix":65},
-    {"nom":"Guacamole","emoji":"🥑","desc":"Avocat frais et totopos.","prix":40},
-    {"nom":"Quesadilla","emoji":"🧀","desc":"Tortilla fondante au fromage.","prix":55}]}
+  {
+    "id": "maroc",
+    "nom": "Maroc",
+    "couleur": "#c1272d",
+    "slogan": "La table des mille et une saveurs",
+    "plats": [
+      {
+        "nom": "Tajine",
+        "slug": "tajine",
+        "emoji": "🍲",
+        "prix": 90,
+        "desc": "Mijoté lentement dans son plat en terre cuite. Choisis ta recette.",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Moroccan_lamb_with_prunes_and_apricots.jpg?width=900",
+        "histoire": "Le tajine porte le nom du plat en terre cuite à couvercle conique dans lequel il cuit. Cette forme garde la vapeur et laisse la viande mijoter doucement dans son propre jus. Le mariage sucré-salé de l'agneau et des pruneaux est un grand classique des repas de fête et des tables d'invités.",
+        "types": [
+          {
+            "nom": "Agneau aux pruneaux",
+            "prix": 90
+          },
+          {
+            "nom": "Poulet, olives et citron confit",
+            "prix": 75
+          },
+          {
+            "nom": "Kefta aux œufs",
+            "prix": 65
+          },
+          {
+            "nom": "Légumes",
+            "prix": 60
+          }
+        ],
+        "allergens": [
+          "fruits à coque"
+        ]
+      },
+      {
+        "nom": "Couscous",
+        "slug": "couscous",
+        "emoji": "🥘",
+        "prix": 85,
+        "desc": "Semoule vapeur et légumes de saison. Choisis ta garniture.",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MoroccanCouscous.jpg?width=900",
+        "histoire": "Le couscous est né chez les Imazighen (Berbères) d'Afrique du Nord il y a des siècles. Au Maroc, on le sert traditionnellement le vendredi, en famille, et pour les grandes occasions. En 2020, le savoir-faire du couscous a été inscrit au patrimoine culturel immatériel de l'UNESCO par le Maroc, l'Algérie, la Mauritanie et la Tunisie.",
+        "types": [
+          {
+            "nom": "Royal",
+            "prix": 85
+          },
+          {
+            "nom": "Agneau",
+            "prix": 80
+          },
+          {
+            "nom": "Poulet",
+            "prix": 70
+          },
+          {
+            "nom": "Sept légumes",
+            "prix": 60
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "céleri"
+        ]
+      },
+      {
+        "nom": "Pastilla",
+        "slug": "pastilla",
+        "emoji": "🥧",
+        "prix": 70,
+        "desc": "Feuilles de warqa croustillantes, amandes et cannelle. Choisis ta garniture.",
+        "histoire": "La pastilla est une spécialité raffinée de la cuisine marocaine, souvent associée à Fès et à l'héritage andalou. On la prépare traditionnellement avec du pigeon, aujourd'hui souvent avec du poulet. Sa surprise : le sucre et la cannelle saupoudrés sur une garniture salée.",
+        "types": [
+          {
+            "nom": "Poulet",
+            "prix": 70
+          },
+          {
+            "nom": "Viande",
+            "prix": 75
+          },
+          {
+            "nom": "Pigeon",
+            "prix": 90
+          },
+          {
+            "nom": "Fruits de mer",
+            "prix": 85
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "œufs",
+          "fruits à coque"
+        ]
+      },
+      {
+        "nom": "Harira",
+        "slug": "harira",
+        "emoji": "🍵",
+        "prix": 30,
+        "desc": "Soupe de tomates, lentilles et pois chiches parfumée à la coriandre, servie avec des dattes.",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Harira_d%27aflou.jpg?width=900",
+        "histoire": "Le mot harira vient d'un mot arabe qui signifie « soie », à cause de la texture veloutée de la soupe. C'est le plat qui rompt le jeûne au coucher du soleil pendant le Ramadan, accompagné de dattes et de chebakia.",
+        "allergens": [
+          "gluten",
+          "céleri"
+        ]
+      },
+      {
+        "nom": "Tanjia marrakchia",
+        "slug": "tanjia",
+        "emoji": "🏺",
+        "prix": 95,
+        "desc": "Viande de bœuf confite des heures dans une jarre en terre, ail, cumin et citron confit.",
+        "histoire": "La tanjia est la spécialité de Marrakech. Elle cuit dans une jarre en terre que l'on dépose dans les braises du four du hammam. On la présente souvent comme le plat des hommes, préparé entre amis pour un déjeuner.",
+        "types": [
+          {
+            "nom": "Bœuf",
+            "prix": 95
+          },
+          {
+            "nom": "Agneau",
+            "prix": 105
+          }
+        ],
+        "allergens": []
+      },
+      {
+        "nom": "Rfissa",
+        "slug": "rfissa",
+        "emoji": "🍗",
+        "prix": 80,
+        "desc": "Poulet fermier, lentilles et fenugrec sur des morceaux de msemen émiettés.",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Rfissa_marocaine.jpg?width=900",
+        "histoire": "La rfissa est un plat de fête généreux, servi aux grandes occasions. On l'offre aussi aux jeunes mamans après la naissance, pour leur donner des forces.",
+        "allergens": [
+          "gluten",
+          "œufs"
+        ]
+      }
+    ],
+    "code": "ma"
+  },
+  {
+    "id": "italie",
+    "nom": "Italie",
+    "couleur": "#1b8a3c",
+    "slogan": "La dolce vita dans l'assiette",
+    "plats": [
+      {
+        "nom": "Pizza",
+        "emoji": "🍕",
+        "desc": "Pâte fine, sauce tomate et mozzarella. Choisis ta pizza.",
+        "prix": 65,
+        "slug": "pizza-margherita",
+        "types": [
+          {
+            "nom": "Margherita",
+            "prix": 65
+          },
+          {
+            "nom": "Pepperoni (bœuf)",
+            "prix": 75
+          },
+          {
+            "nom": "Quatre fromages",
+            "prix": 80
+          },
+          {
+            "nom": "Poulet",
+            "prix": 75
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Lasagnes",
+        "emoji": "🍝",
+        "desc": "Bolognaise maison et béchamel gratinée.",
+        "prix": 75,
+        "slug": "lasagnes",
+        "types": [
+          {
+            "nom": "Bœuf",
+            "prix": 75
+          },
+          {
+            "nom": "Poulet",
+            "prix": 70
+          },
+          {
+            "nom": "Végétarienne",
+            "prix": 65
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait",
+          "œufs",
+          "céleri"
+        ]
+      },
+      {
+        "nom": "Spaghetti",
+        "emoji": "🍝",
+        "desc": "Pâtes al dente. Choisis ta sauce.",
+        "prix": 70,
+        "slug": "spaghetti-carbonara",
+        "types": [
+          {
+            "nom": "Carbonara (volaille fumée)",
+            "prix": 70
+          },
+          {
+            "nom": "Bolognaise",
+            "prix": 70
+          },
+          {
+            "nom": "Arrabbiata",
+            "prix": 60
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "œufs",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Tiramisu",
+        "emoji": "🍰",
+        "desc": "Mascarpone, café et cacao.",
+        "prix": 40,
+        "slug": "tiramisu",
+        "allergens": [
+          "gluten",
+          "lait",
+          "œufs"
+        ]
+      }
+    ],
+    "code": "it"
+  },
+  {
+    "id": "france",
+    "nom": "France",
+    "couleur": "#1e4fa3",
+    "slogan": "L'art de la grande cuisine",
+    "plats": [
+      {
+        "nom": "Coq au vin",
+        "emoji": "🍗",
+        "desc": "Poulet mijoté au vin rouge.",
+        "prix": 110,
+        "slug": "coq-au-vin",
+        "allergens": [
+          "céleri"
+        ]
+      },
+      {
+        "nom": "Ratatouille",
+        "emoji": "🍆",
+        "desc": "Légumes du soleil confits.",
+        "prix": 70,
+        "slug": "ratatouille",
+        "allergens": []
+      },
+      {
+        "nom": "Soupe à l'oignon",
+        "emoji": "🧅",
+        "desc": "Gratinée au fromage.",
+        "prix": 50,
+        "slug": "soupe-a-l-oignon",
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Crêpes",
+        "emoji": "🥞",
+        "desc": "Fines crêpes faites minute. Choisis ta garniture.",
+        "prix": 45,
+        "slug": "crepes-suzette",
+        "types": [
+          {
+            "nom": "Suzette",
+            "prix": 45
+          },
+          {
+            "nom": "Sucre",
+            "prix": 30
+          },
+          {
+            "nom": "Chocolat",
+            "prix": 40
+          },
+          {
+            "nom": "Confiture",
+            "prix": 35
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait",
+          "œufs"
+        ]
+      }
+    ],
+    "code": "fr"
+  },
+  {
+    "id": "chine",
+    "nom": "Chine",
+    "couleur": "#d71920",
+    "slogan": "Mille ans de saveurs",
+    "plats": [
+      {
+        "nom": "Canard laqué",
+        "emoji": "🦆",
+        "desc": "Peau croustillante, crêpes et sauce hoisin.",
+        "prix": 120,
+        "slug": "canard-laque",
+        "allergens": [
+          "gluten",
+          "soja",
+          "sésame"
+        ]
+      },
+      {
+        "nom": "Dim Sum",
+        "emoji": "🥟",
+        "desc": "Raviolis vapeur assortis.",
+        "prix": 60,
+        "slug": "dim-sum",
+        "types": [
+          {
+            "nom": "Crevettes",
+            "prix": 60
+          },
+          {
+            "nom": "Bœuf",
+            "prix": 60
+          },
+          {
+            "nom": "Poulet",
+            "prix": 60
+          },
+          {
+            "nom": "Légumes",
+            "prix": 55
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "soja",
+          "crustacés",
+          "sésame"
+        ]
+      },
+      {
+        "nom": "Nouilles sautées",
+        "emoji": "🍜",
+        "desc": "Légumes, œuf et sauce soja.",
+        "prix": 55,
+        "slug": "nouilles-sautees",
+        "types": [
+          {
+            "nom": "Légumes",
+            "prix": 55
+          },
+          {
+            "nom": "Poulet",
+            "prix": 60
+          },
+          {
+            "nom": "Bœuf",
+            "prix": 65
+          },
+          {
+            "nom": "Crevettes",
+            "prix": 70
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "œufs",
+          "soja"
+        ]
+      },
+      {
+        "nom": "Kung Pao",
+        "emoji": "🌶️",
+        "desc": "Piquant, cacahuètes grillées. Choisis ta viande.",
+        "prix": 75,
+        "slug": "poulet-kung-pao",
+        "types": [
+          {
+            "nom": "Poulet",
+            "prix": 75
+          },
+          {
+            "nom": "Bœuf",
+            "prix": 85
+          },
+          {
+            "nom": "Crevettes",
+            "prix": 95
+          }
+        ],
+        "allergens": [
+          "arachides",
+          "soja"
+        ]
+      }
+    ],
+    "code": "cn"
+  },
+  {
+    "id": "japon",
+    "nom": "Japon",
+    "couleur": "#bc002d",
+    "slogan": "La précision du goût",
+    "plats": [
+      {
+        "nom": "Sushi",
+        "emoji": "🍣",
+        "desc": "Riz vinaigré et poisson frais. Choisis ton poisson.",
+        "prix": 100,
+        "slug": "sushi-assortis",
+        "types": [
+          {
+            "nom": "Saumon",
+            "prix": 100
+          },
+          {
+            "nom": "Thon",
+            "prix": 110
+          },
+          {
+            "nom": "Crevette",
+            "prix": 95
+          },
+          {
+            "nom": "Assortiment",
+            "prix": 120
+          }
+        ],
+        "allergens": [
+          "poisson",
+          "soja",
+          "crustacés"
+        ]
+      },
+      {
+        "nom": "Ramen",
+        "emoji": "🍜",
+        "desc": "Bouillon riche, nouilles et œuf mariné. Choisis ton bouillon.",
+        "prix": 80,
+        "slug": "ramen",
+        "types": [
+          {
+            "nom": "Shoyu (poulet)",
+            "prix": 80
+          },
+          {
+            "nom": "Miso",
+            "prix": 80
+          },
+          {
+            "nom": "Piquant (poulet)",
+            "prix": 85
+          },
+          {
+            "nom": "Légumes",
+            "prix": 70
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "œufs",
+          "soja"
+        ]
+      },
+      {
+        "nom": "Tempura",
+        "emoji": "🍤",
+        "desc": "Légumes et crevettes croustillants.",
+        "prix": 75,
+        "slug": "tempura",
+        "types": [
+          {
+            "nom": "Crevettes",
+            "prix": 75
+          },
+          {
+            "nom": "Légumes",
+            "prix": 60
+          },
+          {
+            "nom": "Mixte",
+            "prix": 80
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "crustacés",
+          "œufs"
+        ]
+      },
+      {
+        "nom": "Takoyaki",
+        "emoji": "🐙",
+        "desc": "Boulettes de poulpe grillées.",
+        "prix": 55,
+        "slug": "takoyaki",
+        "allergens": [
+          "gluten",
+          "œufs",
+          "poisson"
+        ]
+      }
+    ],
+    "code": "jp"
+  },
+  {
+    "id": "turquie",
+    "nom": "Turquie",
+    "couleur": "#e30a17",
+    "slogan": "Entre Orient et Occident",
+    "plats": [
+      {
+        "nom": "Kebab",
+        "emoji": "🥙",
+        "desc": "Grillé, servi avec pain et yaourt. Choisis ta viande.",
+        "prix": 70,
+        "slug": "kebab-iskender",
+        "types": [
+          {
+            "nom": "Agneau",
+            "prix": 70
+          },
+          {
+            "nom": "Poulet",
+            "prix": 60
+          },
+          {
+            "nom": "Mixte",
+            "prix": 80
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Pide",
+        "emoji": "🫓",
+        "desc": "Pain en bateau garni.",
+        "prix": 60,
+        "slug": "pide",
+        "types": [
+          {
+            "nom": "Viande",
+            "prix": 60
+          },
+          {
+            "nom": "Fromage",
+            "prix": 55
+          },
+          {
+            "nom": "Poulet",
+            "prix": 60
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Lahmacun",
+        "emoji": "🍕",
+        "desc": "Pizza turque fine à la viande.",
+        "prix": 55,
+        "slug": "lahmacun",
+        "types": [
+          {
+            "nom": "Agneau",
+            "prix": 55
+          },
+          {
+            "nom": "Poulet",
+            "prix": 50
+          },
+          {
+            "nom": "Fromage",
+            "prix": 50
+          }
+        ],
+        "allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "nom": "Baklava",
+        "emoji": "🍯",
+        "desc": "Pistaches et miel.",
+        "prix": 40,
+        "slug": "baklava",
+        "types": [
+          {
+            "nom": "Pistache",
+            "prix": 40
+          },
+          {
+            "nom": "Noix",
+            "prix": 35
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "fruits à coque"
+        ]
+      }
+    ],
+    "code": "tr"
+  },
+  {
+    "id": "inde",
+    "nom": "Inde",
+    "couleur": "#e8792b",
+    "slogan": "Un festival d'épices",
+    "plats": [
+      {
+        "nom": "Curry",
+        "emoji": "🍛",
+        "desc": "Sauce crémeuse aux épices. Choisis ton curry.",
+        "prix": 85,
+        "slug": "poulet-tikka-masala",
+        "types": [
+          {
+            "nom": "Poulet tikka masala",
+            "prix": 85
+          },
+          {
+            "nom": "Agneau rogan josh",
+            "prix": 95
+          },
+          {
+            "nom": "Paneer",
+            "prix": 75
+          }
+        ],
+        "allergens": [
+          "lait",
+          "fruits à coque"
+        ]
+      },
+      {
+        "nom": "Biryani",
+        "emoji": "🍚",
+        "desc": "Riz basmati parfumé au poulet.",
+        "prix": 80,
+        "slug": "biryani",
+        "types": [
+          {
+            "nom": "Poulet",
+            "prix": 80
+          },
+          {
+            "nom": "Agneau",
+            "prix": 90
+          },
+          {
+            "nom": "Légumes",
+            "prix": 70
+          }
+        ],
+        "allergens": [
+          "lait"
+        ]
+      },
+      {
+        "nom": "Naan",
+        "emoji": "🫓",
+        "desc": "Pain cuit au tandoor. Choisis ton naan.",
+        "prix": 20,
+        "slug": "naan-au-fromage",
+        "types": [
+          {
+            "nom": "Nature",
+            "prix": 20
+          },
+          {
+            "nom": "Fromage",
+            "prix": 25
+          },
+          {
+            "nom": "Ail",
+            "prix": 25
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Samosas",
+        "emoji": "🥟",
+        "desc": "Légumes épicés, croustillants.",
+        "prix": 35,
+        "slug": "samosas",
+        "types": [
+          {
+            "nom": "Légumes",
+            "prix": 35
+          },
+          {
+            "nom": "Viande",
+            "prix": 40
+          }
+        ],
+        "allergens": [
+          "gluten"
+        ]
+      }
+    ],
+    "code": "in"
+  },
+  {
+    "id": "mexique",
+    "nom": "Mexique",
+    "couleur": "#006847",
+    "slogan": "Fiesta dans l'assiette",
+    "plats": [
+      {
+        "nom": "Tacos",
+        "emoji": "🌮",
+        "desc": "Tortillas de maïs, coriandre et oignon. Choisis ta garniture.",
+        "prix": 55,
+        "slug": "tacos-al-pastor",
+        "types": [
+          {
+            "nom": "Poulet",
+            "prix": 55
+          },
+          {
+            "nom": "Bœuf",
+            "prix": 65
+          },
+          {
+            "nom": "Crevettes",
+            "prix": 70
+          },
+          {
+            "nom": "Végétarien",
+            "prix": 50
+          }
+        ],
+        "allergens": []
+      },
+      {
+        "nom": "Burrito",
+        "emoji": "🌯",
+        "desc": "Riz, haricots, poulet et fromage.",
+        "prix": 65,
+        "slug": "burrito",
+        "types": [
+          {
+            "nom": "Poulet",
+            "prix": 65
+          },
+          {
+            "nom": "Bœuf",
+            "prix": 70
+          },
+          {
+            "nom": "Végétarien",
+            "prix": 60
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      },
+      {
+        "nom": "Guacamole",
+        "emoji": "🥑",
+        "desc": "Avocat frais et totopos.",
+        "prix": 40,
+        "slug": "guacamole",
+        "allergens": []
+      },
+      {
+        "nom": "Quesadilla",
+        "emoji": "🧀",
+        "desc": "Tortilla fondante au fromage.",
+        "prix": 55,
+        "slug": "quesadilla",
+        "types": [
+          {
+            "nom": "Fromage",
+            "prix": 55
+          },
+          {
+            "nom": "Poulet",
+            "prix": 60
+          },
+          {
+            "nom": "Champignons",
+            "prix": 55
+          }
+        ],
+        "allergens": [
+          "gluten",
+          "lait"
+        ]
+      }
+    ],
+    "code": "mx"
+  }
 ]

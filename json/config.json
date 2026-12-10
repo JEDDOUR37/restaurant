@@ -1,0 +1,13 @@
+{
+  "restaurant": "Jeddour's Table",
+  "whatsapp": "212643326298",
+  "currency": "DH",
+  "hours": "12h – 23h",
+  "address": "Adresse dyal l'restaurant hna",
+  "phone": "06 43 32 62 98",
+  "promos": {
+    "YAHYA10":   { "type": "percent", "value": 10 },
+    "BIENVENUE": { "type": "percent", "value": 15 },
+    "ANNIV":     { "type": "fixed",   "value": 30 }
+  }
+}

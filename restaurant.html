@@ -166,6 +166,11 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
     <a href="#carte">Carte &amp; commande</a>
     <a href="#reservation">Réservation</a>
     <a href="#contact">Contact</a>
+    <select id="langSelect">
+      <option value="en">EN</option>
+      <option value="fr">FR</option>
+      <option value="ar">العربية</option>
+      </select>
     <button class="cartbtn" id="cartBtn">🛒 Panier (<span id="count">0</span>)</button>
   </nav>
 </header>
@@ -173,7 +178,7 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 <section class="hero2" id="top">
   <h1>Jeddour's Table</h1>
   <p>8 cuisines du monde, une seule table.</p>
-  <a href="#carte" class="btn">Chouf l'menu</a>
+  <a href="#carte" class="btn">Voir le menu</a>
 </section>
 
 <section class="bloc" id="carte">
@@ -187,8 +192,8 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 <section class="bloc" id="reservation">
   <h2>Réservation de table</h2>
   <form class="resa" id="resaForm">
-    <input id="rNom" placeholder="Smitek" required>
-    <input id="rTel" placeholder="Tilifoun" required>
+    <input id="rNom" placeholder="Votre nom" required>
+    <input id="rTel" placeholder="Téléphone" required>
     <input id="rDate" type="date" required>
     <input id="rHeure" type="time" required>
     <select id="rPers">
@@ -204,7 +209,7 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
       <option value="business">💼 Business</option>
     </select>
     <p id="occNote"></p>
-    <button class="btn">7jez</button>
+    <button class="btn">Réserver</button>
   </form>
   <p class="ok" id="resaOk"></p>
 </section>
@@ -231,9 +236,9 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
   <div class="total grand"><span>Total</span><strong id="total">0 DH</strong></div>
 
   <form id="orderForm">
-    <input id="oNom" placeholder="Smitek" required>
-    <input id="oTel" placeholder="Tilifoun" required>
-    <textarea id="oAdr" placeholder="3nwan dial livraison" required rows="2"></textarea>
+    <input id="oNom" placeholder="Votre nom" required>
+    <input id="oTel" placeholder="Téléphone" required>
+    <textarea id="oAdr" placeholder="Adresse de livraison" required rows="2"></textarea>
     <button class="btn">📲 Commander sur WhatsApp</button>
   </form>
   <p class="ok" id="orderOk"></p>
@@ -333,8 +338,8 @@ const ALLERGENS = {
 const g = (id) => "https://encrypted-tbn0.gstatic.com/images?q=tbn:" + id + "&s=10";
 const D = (grp, nom, prix, emoji, allergens = [], photo = "") => ({ g: grp, nom, prix, emoji, allergens, photo });
 const ALL_DRINKS = [
-  D("maroc", "Atay b na3na3", 10, "🍵", [], g("ANd9GcTbPNvJgEuvPDr5BXCokbYbqNLNUWeT-H2woQ1h3EFLlA")),
-  D("maroc", "Café noir / nss-nss", 12, "☕", ["lait"], g("ANd9GcRwYdyTvi2JNvNAjOI5VaajezgubSdyF4PPwum3SI5l5w")),
+  D("maroc", "Thé à la menthe", 10, "🍵", [], g("ANd9GcTbPNvJgEuvPDr5BXCokbYbqNLNUWeT-H2woQ1h3EFLlA")),
+  D("maroc", "Café noir / café au lait", 12, "☕", ["lait"], g("ANd9GcRwYdyTvi2JNvNAjOI5VaajezgubSdyF4PPwum3SI5l5w")),
   D("maroc", "Lben", 10, "🥛", ["lait"], g("ANd9GcQRQfX9-pyTtzEMTdnjoAeLlctIIXA-K6Rq_XxfHzBb5g")),
   D("maroc", "Jus d'avocat", 25, "🥑", ["lait"], g("ANd9GcRUDewRS3aL3f09HQVk3SVYBhvHuLzqufn96df4mq1QEg")),
   D("italie", "Espresso", 12, "☕", [], g("ANd9GcQ1QqzQiZj7qrrK3oUs42Rl5wu9TnQd5ruSUkdBy5RPUA")),
@@ -446,7 +451,7 @@ function show(id) {
   const ch = CHEFS[c.id];
   $("banner").innerHTML =
     `<img src="https://flagcdn.com/w320/${c.code}.png" alt=""><div><h3>${c.nom}</h3><p>${c.slogan}</p></div>` +
-    (ch ? `<div class="chef"><img src="${ch.photo}" alt="${ch.nom}" onerror="this.outerHTML='<span class=chefemoji>👨‍🍳</span>'"><small>Chef machhour</small><b>${ch.nom}</b></div>` : "");
+    (ch ? `<div class="chef"><img src="${ch.photo}" alt="${ch.nom}" onerror="this.outerHTML='<span class=chefemoji>👨‍🍳</span>'"><small>Chef célèbre</small><b>${ch.nom}</b></div>` : "");
 
   // plats
   plats.innerHTML = c.plats.map((p, i) => {
@@ -455,7 +460,7 @@ function show(id) {
     return `<article class="plat" style="--d:${i * 0.1}s">
       <div class="photo"><img class="pimg" alt="${p.nom}" data-s='${JSON.stringify(srcs)}'><span class="emoji">${p.emoji}</span><span class="credit" hidden>Photo : Wikimedia Commons</span></div>
       <div class="txt"><h3>${p.nom}</h3><p>${p.desc}</p>${allergenBadges(ALLERGENS[key])}
-        ${p.histoire ? `<div class="story"><b>L9issa</b><p>${p.histoire}</p></div>` : ""}
+        ${p.histoire ? `<div class="story"><b>Histoire</b><p>${p.histoire}</p></div>` : ""}
         ${p.types ? `<div class="types">${p.types.map((t, j) => `<button class="type${j ? "" : " on"}" data-t="${j}" data-p="${t.prix}">${t.nom}<small>${t.prix} DH</small></button>`).join("")}</div>` : ""}
         <div class="bas"><span class="prix">${p.prix} DH</span><button data-k="${c.id}:${i}">Ajouter</button></div></div>
     </article>`; }).join("");
@@ -497,7 +502,7 @@ function renderCart() {
   $("lines").innerHTML = keys.length ? keys.map((k) => { const p = find(k);
     return `<div class="line"><div>${p.emoji} ${p.nom}<br><small>${p.prix} DH</small></div>
       <div class="qty"><button data-k="${k}" data-d="-1">−</button> ${cart[k]} <button data-k="${k}" data-d="1">+</button></div></div>`; }).join("")
-    : "<p>Panier khawi 🍽️</p>";
+    : "<p>Votre panier est vide 🍽️</p>";
   $("subtotal").textContent = sub + " DH";
   $("discount").textContent = disc ? "-" + disc + " DH" : "0 DH";
   $("total").textContent = Math.round((sub - disc) * 100) / 100 + " DH";
@@ -550,16 +555,16 @@ $("promoBtn").addEventListener("click", () => {
 $("orderForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const keys = Object.keys(cart);
-  if (!keys.length) { $("orderOk").textContent = "Zid chi plat l'panier 9bl."; return; }
+  if (!keys.length) { $("orderOk").textContent = "Ajoutez d'abord un plat au panier."; return; }
   const sub = subtotal();
   const total = Math.round((sub - getDiscount(sub)) * 100) / 100;
   const id = Date.now().toString().slice(-6);
-  let txt = `Salam, commande #${id}\n` +
+  let txt = `Bonjour, commande #${id}\n` +
     keys.map((k) => { const p = find(k); return `${cart[k]} x ${p.nom} (${p.prix * cart[k]} DH)`; }).join("\n");
   if (promoCode) txt += `\nCode promo: ${promoCode}`;
-  txt += `\nTotal: ${total} DH\nNom: ${$("oNom").value}\nTel: ${$("oTel").value}\n3nwan: ${$("oAdr").value}`;
+  txt += `\nTotal: ${total} DH\nNom: ${$("oNom").value}\nTel: ${$("oTel").value}\nAdresse: ${$("oAdr").value}`;
   showQR(id, total);
-  $("orderOk").textContent = `Merci ${$("oNom").value}! Commande #${id} (${total} DH). Kmel f WhatsApp.`;
+  $("orderOk").textContent = `Merci ${$("oNom").value} ! Commande #${id} (${total} DH). Terminez sur WhatsApp.`;
   sendWhatsApp(txt);
   Object.keys(cart).forEach((k) => delete cart[k]);
   renderCart(); e.target.reset();
@@ -572,12 +577,15 @@ $("rOcc").addEventListener("change", (e) => { $("occNote").textContent = OCCASIO
 $("resaForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const occ = $("rOcc").value;
-  $("resaOk").textContent = `Merci ${$("rNom").value}! Tabla l ${$("rPers").value} nhar ${$("rDate").value} f ${$("rHeure").value} tsjlat ✅ ` + (OCCASION_NOTES[occ] || "");
-  sendWhatsApp(`Salam, réservation\nNom: ${$("rNom").value}\nTel: ${$("rTel").value}\nDate: ${$("rDate").value} à ${$("rHeure").value}\nPersonnes: ${$("rPers").value}\nOccasion: ${occ || "-"}`);
+  $("resaOk").textContent = `Merci ${$("rNom").value} ! Table pour ${$("rPers").value} le ${$("rDate").value} à ${$("rHeure").value} enregistrée ✅ ` + (OCCASION_NOTES[occ] || "");
+  sendWhatsApp(`Bonjour, réservation\nNom: ${$("rNom").value}\nTel: ${$("rTel").value}\nDate: ${$("rDate").value} à ${$("rHeure").value}\nPersonnes: ${$("rPers").value}\nOccasion: ${occ || "-"}`);
   e.target.reset(); $("occNote").textContent = "";
 });
 
 renderCart();
 </script>
+
+<!-- LANGUES : khass ykon lang.js f nafs dossier -->
+<script src="lang.js"></script>
 </body>
 </html>

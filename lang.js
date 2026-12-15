@@ -94,6 +94,13 @@
 
   /* ---------- PLATS, CHOIX (types), DESCRIPTIONS, HISTOIRES, BOISSONS ---------- */
   Object.assign(T, {
+    // pub
+    "Notre équipe vous accueille": ["Our team welcomes you", "فريقنا في استقبالكم"],
+    "Des plats faits maison, servis avec le sourire.": ["Homemade dishes, served with a smile.", "أطباق منزلية تُقدَّم بابتسامة."],
+    "Moments entre amis": ["Moments with friends", "لحظات مع الأصدقاء"],
+    "Réservez votre table pour 8 cuisines du monde.": ["Book your table for 8 world cuisines.", "احجز طاولتك لـ 8 مطابخ من العالم."],
+    "Livraison rapide": ["Fast delivery", "توصيل سريع"],
+    "Commandez sur WhatsApp en 2 minutes.": ["Order on WhatsApp in 2 minutes.", "اطلب عبر واتساب في دقيقتين."],
     // noms des plats
     "Tajine": ["Tagine", "طاجين"], "Couscous": ["Couscous", "كسكس"], "Pastilla": ["Pastilla", "بسطيلة"],
     "Harira": ["Harira", "حريرة"], "Tanjia marrakchia": ["Marrakech tanjia", "طنجية مراكشية"], "Rfissa": ["Rfissa", "رفيسة"],

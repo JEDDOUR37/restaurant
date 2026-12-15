@@ -14,8 +14,8 @@ const PHOTOS = {
   "maroc-couscous": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQonvoJ5gaFdTZKnRbkQmQq0JTgXTb7bZXmeTc90wVbUQ&s=10",
   "maroc-pastilla": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/e8ded3a2b2ab6c6ed8f473cea0f31287/Derivates/138554466fcdb2598ced9d26f43201ff973e3041.jpg",
   "maroc-harira": "https://img.cuisineaz.com/660x495/2016/06/28/i74271-harira-choumicha.jpeg",
-  "maroc-tanjia": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpCmg-6APHWzc6Bh-n4cUs_moo3j1ulUBbU-8RADZiKw&s=10",
-  "maroc-rfissa": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsrEOaM0LjS9HMzug9ULGg2ElYWso6nicXBcnfTUR6bQ&s=10",
+  "maroc-tanjia": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5mLMLese0z3mclyun72nac6unqeREjblnWfzy1B4Mpg&s=10",
+  "maroc-rfissa": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHf45iEy3mmmWhM4Fpti0Bd6rRH0Ta9K-jgiiOLj1x6g&s=10",
   "italie-pizza-margherita": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIans-rhbFCtNt3heiNUk2LZ9RXIqSzgRTX__GJsTGOA&s=10",
   "italie-lasagnes": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkUrkPao5b1VThd34-mODg3WcRvt3TqCCUkBJnkgGJrU6u8bA-XJadTC0&s=10",
   "italie-spaghetti-carbonara": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXiTR8O6wCWy7wes8s1nBc4TernA1X9-pVUEwdRtrynw&s=10",
@@ -156,6 +156,37 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 /* ===== Allergènes ===== */
 .allergens { display: flex; flex-wrap: wrap; gap: .3rem; }
 .allergen { font-size: .72rem; padding: 2px 8px; border-radius: 12px; background: rgba(255,80,80,.18); }
+
+/* ===== Contact ===== */
+.contact-grid{max-width:1000px;margin:1.2rem auto 0;display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;text-align:left}
+.contact-info{display:flex;flex-direction:column;gap:.5rem}
+.contact-info p{margin:0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.contact-actions .btn{padding:.6rem 1.2rem}
+.contact-map{width:100%;height:280px;border:0;border-radius:14px}
+.open-badge{display:inline-block;padding:.25rem .8rem;border-radius:20px;font-size:.9rem;font-weight:bold;width:fit-content}
+.open-badge.on{background:rgba(60,180,90,.2);color:#6fdc8c}
+.open-badge.off{background:rgba(220,70,70,.2);color:#ff8a8a}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+[dir="rtl"] .contact-grid{text-align:right}
+
+/* ===== Pub restaurant ===== */
+.pub{position:relative;max-width:1000px;height:340px;margin:0 auto 1.5rem;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#4a2d1b,#120c08);border:1px solid rgba(216,178,90,.4);box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.pub-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:flex-end;text-align:left}
+.pub-slide.on{opacity:1}
+.pub-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pub-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%)}
+.pub-txt{position:relative;z-index:2;padding:1.6rem;max-width:560px}
+.pub-txt h3{font-size:1.8rem;color:#f0d98a;margin-bottom:.3rem}
+.pub-txt p{opacity:.9;margin-bottom:.9rem}
+.pub-dots{position:absolute;bottom:12px;right:16px;display:flex;gap:6px;z-index:3}
+.pub-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+.pub-dots i.on{background:#d8b25a}
+.pub-badge{position:absolute;top:12px;left:14px;z-index:3;background:rgba(0,0,0,.55);border:1px solid rgba(216,178,90,.6);color:#d8b25a;padding:.2rem .7rem;border-radius:20px;font-size:.8rem}
+@media (max-width:760px){.pub{height:260px}.pub-txt h3{font-size:1.3rem}}
+[dir="rtl"] .pub-slide{text-align:right}
+[dir="rtl"] .pub-dots{right:auto;left:16px}
+[dir="rtl"] .pub-badge{left:auto;right:14px}
 </style>
 </head>
 <body>
@@ -167,10 +198,10 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
     <a href="#reservation">Réservation</a>
     <a href="#contact">Contact</a>
     <select id="langSelect">
-      <option value="en">EN</option>
       <option value="fr">FR</option>
+      <option value="en">EN</option>
       <option value="ar">العربية</option>
-      </select>
+    </select>
     <button class="cartbtn" id="cartBtn">🛒 Panier (<span id="count">0</span>)</button>
   </nav>
 </header>
@@ -183,6 +214,7 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 
 <section class="bloc" id="carte">
   <h2>La carte</h2>
+  <div class="pub" id="pub"></div>
   <div class="tabs" id="tabs"></div>
   <div class="banner" id="banner"></div>
   <div class="plats" id="plats"></div>
@@ -216,9 +248,19 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 
 <footer id="contact">
   <h2>Contact</h2>
-  <p>Horaires : 12h – 23h (à modifier)</p>
-  <p>Adresse : à ajouter</p>
-  <p>Téléphone : à ajouter</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="open-badge" id="openBadge"></span>
+      <p id="cHoraires"></p>
+      <p id="cAdresse"></p>
+      <p id="cTel"></p>
+      <div class="contact-actions">
+        <a class="btn" id="callBtn" href="#">Appeler</a>
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+    <iframe class="contact-map" id="mapFrame" loading="lazy"></iframe>
+  </div>
 </footer>
 
 <aside class="drawer" id="drawer">
@@ -257,7 +299,7 @@ const COUNTRIES = [{"id":"maroc","nom":"Maroc","couleur":"#c1272d","slogan":"La 
 /* ============================================================
    WHATSAPP
    ============================================================ */
-const WHATSAPP_NUMBER = "212600000000"; // ⚠️ 7ot nmra dyalek b 212, bla 0 w bla +
+const WHATSAPP_NUMBER = "212643326298"; // ⚠️ nmra dyalek b 212, bla 0 w bla +
 function sendWhatsApp(text) {
   window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
 }
@@ -581,6 +623,57 @@ $("resaForm").addEventListener("submit", (e) => {
   sendWhatsApp(`Bonjour, réservation\nNom: ${$("rNom").value}\nTel: ${$("rTel").value}\nDate: ${$("rDate").value} à ${$("rHeure").value}\nPersonnes: ${$("rPers").value}\nOccasion: ${occ || "-"}`);
   e.target.reset(); $("occNote").textContent = "";
 });
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+const RESTO = {
+  adresse: "12 Rue Exemple, Casablanca",  // ⚠️ bdlha b l'adresse l7a9i9iya
+  tel: "+" + WHATSAPP_NUMBER,
+  ouvre: 12, ferme: 23                    // sa3at lkhdma (12h → 23h)
+};
+$("cHoraires").textContent = "Horaires : " + RESTO.ouvre + "h – " + RESTO.ferme + "h";
+$("cAdresse").textContent = "Adresse : " + RESTO.adresse;
+$("cTel").textContent = "Téléphone : " + RESTO.tel;
+$("callBtn").href = "tel:" + RESTO.tel;
+$("waBtn").href = "https://wa.me/" + WHATSAPP_NUMBER;
+$("mapFrame").src = "https://www.google.com/maps?q=" + encodeURIComponent(RESTO.adresse) + "&output=embed";
+function updateOpen() {
+  const h = new Date().getHours();
+  const open = h >= RESTO.ouvre && h < RESTO.ferme;
+  const b = $("openBadge");
+  b.className = "open-badge " + (open ? "on" : "off");
+  b.textContent = open ? "🟢 Ouvert maintenant" : "🔴 Fermé";
+}
+updateOpen(); setInterval(updateOpen, 60000);
+
+/* ============================================================
+   PUB (slideshow dyal restaurant)
+   ============================================================ */
+const PUB = [
+  { img: "photos/pub/1.jpg", titre: "Notre équipe vous accueille", texte: "Des plats faits maison, servis avec le sourire." },
+  { img: "photos/pub/2.jpg", titre: "Moments entre amis", texte: "Réservez votre table pour 8 cuisines du monde." },
+  { img: "photos/pub/3.jpg", titre: "Livraison rapide", texte: "Commandez sur WhatsApp en 2 minutes." }
+];
+(function () {
+  const box = $("pub");
+  box.innerHTML = `<span class="pub-badge">Jeddour's Table</span>` +
+    PUB.map((s, i) => `<div class="pub-slide${i ? "" : " on"}">
+      <img src="${s.img}" alt="" onerror="this.remove()">
+      <div class="pub-txt"><h3>${s.titre}</h3><p>${s.texte}</p><a class="btn" href="#reservation">Réserver</a></div>
+    </div>`).join("") +
+    `<div class="pub-dots">${PUB.map((_, i) => `<i data-i="${i}" class="${i ? "" : "on"}"></i>`).join("")}</div>`;
+  const slides = box.querySelectorAll(".pub-slide"), dots = box.querySelectorAll(".pub-dots i");
+  let cur = 0, timer;
+  function go(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("on", i === cur));
+    dots.forEach((d, i) => d.classList.toggle("on", i === cur));
+  }
+  function start() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000); }
+  dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.i); start(); }));
+  start();
+})();
 
 renderCart();
 </script>

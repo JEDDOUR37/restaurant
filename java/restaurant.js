@@ -111,6 +111,30 @@ function drinkCard(d) {
       </div>
     </div>`;
 }
+/* ============================================================
+   CONTACT
+   ============================================================ */
+const RESTO = {
+  adresse: "12 Rue Exemple, Casablanca",  // ⚠️ bdlha b l'adresse l7a9i9iya (smiya dyal restaurant + lmdina a7san)
+  tel: "+212600000000",                   // ⚠️ nmra dyalek
+  ouvre: 12, ferme: 23                    // sa3at lkhdma (12h → 23h)
+};
+$("cHoraires").textContent = "Horaires : " + RESTO.ouvre + "h – " + RESTO.ferme + "h";
+$("cAdresse").textContent = "Adresse : " + RESTO.adresse;
+$("cTel").textContent = "Téléphone : " + RESTO.tel;
+$("callBtn").href = "tel:" + RESTO.tel.replace(/\s/g, "");
+$("waBtn").href = "https://wa.me/" + WHATSAPP_NUMBER;
+$("mapFrame").src = "https://www.google.com/maps?q=" + encodeURIComponent(RESTO.adresse) + "&output=embed";
+function updateOpen() {
+  const h = new Date().getHours();
+  const open = h >= RESTO.ouvre && h < RESTO.ferme;
+  const b = $("openBadge");
+  b.className = "open-badge " + (open ? "on" : "off");
+  b.textContent = open ? "🟢 Ouvert maintenant" : "🔴 Fermé";
+}
+updateOpen(); setInterval(updateOpen, 60000);
+
+
 
 function renderDrinks(countryId) {
   const box = $("drinks-section");
@@ -347,4 +371,4 @@ onReady(() => {
     .catch((err) => {
       alert("Impossible de charger data/countries.json: " + err.message + "\nLance le site avec Live Server (machi double-clic).");
     });
-});
+}); 

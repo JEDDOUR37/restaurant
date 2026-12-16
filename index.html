@@ -1,573 +1,181 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeddour's Table</title>
-
 <style>
-*{box-sizing:border-box}
-html,body{margin:0}
-body{
-min-height:100vh;
-background:linear-gradient(#05060f 0%,#14122a 45%,#2a1a14 100%);
-color:#f3e9d8;
-font-family:Georgia,serif;
-display:flex;
-flex-direction:column;
-align-items:center;
-padding:22px 8px 50px;
-text-align:center;
-overflow-x:hidden
-}
-
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.vignette{position:fixed;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse at 50% 55%,transparent 45%,#000a 100%)}
-.moon{position:fixed;top:46px;left:11%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dfb8 60%,#c9bd8e);box-shadow:0 0 50px 14px #fff6c855;z-index:0}
-.hint{position:relative;z-index:7;opacity:.85;margin:0 0 6px;font-size:17px;letter-spacing:.5px;animation:pulse 2.4s ease-in-out infinite;transition:opacity .6s}
-
-@keyframes pulse{50%{opacity:.4}}
-
-/* ===== SCÈNE ===== */
-
-#stageBox{position:relative;width:100%;z-index:2;opacity:0;animation:fadein 2.4s .2s forwards}
-@keyframes fadein{to{opacity:1}}
-
-#scaler{
-position:absolute;
-top:0;
-left:50%;
-margin-left:-320px;
-width:640px;
-height:440px;
-transform-origin:50% 100%;
-transform:scale(calc(var(--s,1) * var(--z,1)));
-transition:transform 2s cubic-bezier(.3,.6,.2,1)
-}
-
-#scaler.zoom{--z:1.07}
-#resto{position:absolute;inset:0;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;color:inherit}
-#resto.opened{cursor:default}
-
-.roof{position:absolute;left:36px;top:40px;width:568px;height:62px;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#3a1d17 0 22px,#2c1511 22px 24px),#33190f;box-shadow:inset 0 -8px 12px #0008}
-.chimney{position:absolute;left:468px;top:0;width:42px;height:72px;background:repeating-linear-gradient(0deg,#7a3b28 0 10px,#4a2218 10px 12px);border-radius:3px 3px 0 0}
-.chimney::before{content:"";position:absolute;left:-5px;top:-6px;width:52px;height:10px;background:#5a2b1c;border-radius:3px}
-
-.sign{position:absolute;left:160px;top:108px;width:320px;height:54px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#24170c,#17100a);border:3px solid #d4a537;border-radius:10px;box-shadow:0 0 28px #d4a53766,inset 0 0 14px #0009;z-index:3}
-.sign::before,.sign::after{content:"";position:absolute;top:-20px;width:3px;height:20px;background:#8a6a1e}
-.sign::before{left:36px}
-.sign::after{right:36px}
-.mono{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f0c75e,#b88a1e);color:#1a1208;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
-.sign b{color:#f0c75e;font-size:19px;line-height:1.05;text-align:left;text-shadow:0 0 10px #d4a537aa}
-.sign small{display:block;color:#f3e9d8bb;font-size:11px;font-weight:400;text-shadow:none}
-
-.awning{position:absolute;left:30px;top:168px;width:580px;height:40px;border-radius:6px 6px 18px 18px;background:repeating-linear-gradient(90deg,#a3281f 0 36px,#f3e9d8 36px 72px);box-shadow:0 10px 18px #000a;z-index:2}
-.bulbs{position:absolute;left:40px;top:206px;width:560px;display:flex;justify-content:space-between;z-index:3}
-.bulbs i{width:8px;height:8px;border-radius:50%;background:#ffd98a;box-shadow:0 0 10px 3px #ffc65a;animation:tw 1.8s ease-in-out infinite}
-.bulbs i:nth-child(odd){animation-delay:.9s}
-.bulbs i:nth-child(3n){animation-delay:.4s}
-@keyframes tw{50%{opacity:.35}}
-
-.wall{position:absolute;left:50px;top:176px;width:540px;height:234px;background:repeating-linear-gradient(0deg,transparent 0 17px,#0004 17px 19px),repeating-linear-gradient(90deg,transparent 0 41px,#0003 41px 43px),linear-gradient(#6a4528,#432a17);box-shadow:inset 0 14px 20px #0008}
-.window{position:absolute;top:76px;width:136px;height:112px;border:7px solid #24160b;border-radius:6px;background:radial-gradient(circle at 50% 70%,#ffe3a1,#e0983a 65%,#a15d16);box-shadow:inset 0 0 20px #7a4a0f,0 0 40px 6px #ffa83e77;animation:flick 3.4s infinite;overflow:hidden}
-.window.l{left:30px}
-.window.r{right:30px}
-.window::before{content:"";position:absolute;inset:0;background:linear-gradient(#24160b,#24160b) 50% 0/6px 100% no-repeat,linear-gradient(#24160b,#24160b) 0 50%/100% 6px no-repeat}
-.window span{position:absolute;bottom:6px;font-size:26px;filter:drop-shadow(0 0 6px #fff7)}
-.window .a{left:12px}
-.window .b{right:14px}
-@keyframes flick{0%,100%{filter:brightness(1)}30%{filter:brightness(1.18)}55%{filter:brightness(.9)}75%{filter:brightness(1.1)}}
-
-.lamp{position:absolute;top:92px;width:16px;height:22px;border-radius:5px 5px 8px 8px;background:#ffd98a;border:2px solid #24160b;box-shadow:0 0 22px 8px #ffb84a99;animation:flick 2.2s infinite}
-.lamp.l{left:182px}
-.lamp.r{left:342px}
-
-.doorway{position:absolute;left:210px;top:46px;width:120px;height:188px;border:6px solid #24160b;border-bottom:none;border-radius:60px 60px 0 0;background:radial-gradient(ellipse at 50% 100%,#fff4cf,#f0b24a 50%,#8a4f12);perspective:500px;overflow:hidden}
-.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(90deg,#5e3217,#86491f);border:2px solid #24160b;transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
-.door.l{left:0;transform-origin:left center;border-radius:54px 0 0 0}
-.door.r{right:0;transform-origin:right center;border-radius:0 54px 0 0}
-.door::after{content:"";position:absolute;top:60%;width:7px;height:7px;border-radius:50%;background:#d4a537}
-.door.l::after{right:7px}
-.door.r::after{left:7px}
-#resto.opened .door.l{transform:rotateY(-108deg)}
-#resto.opened .door.r{transform:rotateY(108deg)}
-
-.ground{position:absolute;left:-60px;top:410px;width:760px;height:60px;background:linear-gradient(#2a1d14,#0c0806)}
-.beam{position:absolute;left:150px;top:410px;width:340px;height:90px;clip-path:polygon(33% 0,67% 0,100% 100%,0 100%);background:linear-gradient(#ffe7a8cc,#ffd98a11);opacity:0;transition:opacity 1.6s .6s;z-index:1}
-#resto.opened~.beam,#scaler.on .beam{opacity:1}
-
-/* ===== LES PAYS ===== */
-
-#countries{position:relative;z-index:7;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:800px;margin-top:34px}
-.c{display:flex;flex-direction:column;align-items:center;gap:4px;width:112px;background:#1f1913ee;border:1px solid #d4a53777;border-radius:14px;padding:12px 8px;color:#f3e9d8;text-decoration:none;box-shadow:0 6px 18px #0008;transition:border-color .2s,transform .2s}
-.c:hover{border-color:#f0c75e;transform:translateY(-4px)}
-.c span:first-child{font-size:38px}
-.c img{width:56px;height:38px;object-fit:cover;border-radius:5px;box-shadow:0 2px 8px #0009}
-
-.lang{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px}
-.lang button{background:#1f1913cc;color:#f3e9d8;border:1px solid #d4a53788;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-.lang button.on{background:#d4a537;color:#1a1208;font-weight:700}
-
-#enter{position:relative;z-index:7;display:none;margin-top:26px;padding:15px 38px;background:linear-gradient(135deg,#f0c75e,#b88a1e);color:#1a1208;font-weight:700;font-size:19px;border-radius:32px;text-decoration:none;box-shadow:0 0 30px #d4a53766}
+body{margin:0;overflow:hidden;background:#0c0805;font-family:Georgia,serif;color:#f4ead8;text-align:center}
+canvas{display:block;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:0;right:0;pointer-events:none;text-shadow:0 2px 10px #000}
+header{top:1.5vh}footer{bottom:3vh;display:flex;gap:.8rem;justify-content:center}
+header img{width:min(17vh,150px);filter:drop-shadow(0 0 18px #d8b25a80)}
+p{margin:.3rem 0}
+button,select{pointer-events:auto;font:inherit;padding:.7rem 1.6rem;border:1px solid #c9a45a;border-radius:4px;background:rgba(20,12,7,.85);color:#e8cd8a;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#0c0805;cursor:pointer;animation:out .8s 2.4s forwards}
+#splash img{width:min(70vmin,420px);animation:in 1.4s both}
+@keyframes in{from{opacity:0;transform:scale(.6)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
 </style>
 </head>
-
 <body>
-
-<canvas id="fx"></canvas>
-<div class="lang" id="lang"></div>
-<div class="vignette"></div>
-<div class="moon"></div>
-
-<p class="hint" id="hint">Touche le restaurant pour ouvrir la porte</p>
-
-<div id="stageBox">
-  <div id="scaler">
-    <div class="ground"></div>
-    <div class="chimney" id="chimney"></div>
-
-    <button id="resto" aria-label="Ouvrir le restaurant">
-      <div class="roof"></div>
-
-      <div class="sign">
-        <div class="mono">YJ</div>
-        <b>Jeddour's Table
-          <small id="tag">Cuisines du monde</small>
-        </b>
-      </div>
-
-      <div class="awning"></div>
-
-      <div class="bulbs">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-
-      <div class="wall">
-        <div class="window l"><span class="a">🕯️</span><span class="b">🍲</span></div>
-        <div class="window r"><span class="a">🫖</span><span class="b">🕯️</span></div>
-        <div class="lamp l"></div>
-        <div class="lamp r"></div>
-        <div class="doorway" id="doorway">
-          <div class="door l"></div>
-          <div class="door r"></div>
-        </div>
-      </div>
-    </button>
-
-    <div class="beam" id="beam"></div>
-  </div>
-</div>
-
-<div id="countries"></div>
-<a id="enter" href="restaurant.html">Entrer au restaurant</a>
-
+<div id="splash" onclick="this.remove()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNzAlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTI0MTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjBiMDciLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YwZDk4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I5OGEyZSIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9ImFyY1RvcCIgZD0iTSA2MiAyMDAgQSAxMzggMTM4IDAgMCAxIDMzOCAyMDAiLz48cGF0aCBpZD0iYXJjQm90dG9tIiBkPSJNIDQwIDIwMCBBIDE2MCAxNjAgMCAwIDAgMzYwIDIwMCIvPjwvZGVmcz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE5MCIgZmlsbD0idXJsKCNiZykiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4YjI1YSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxMDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4YjI1YSIgb3BhY2l0eT0iLjM1Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI1MiIgcng9IjEwMCIgcnk9IjE0IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuNCIvPjxwYXRoIGQ9Ik0xMDQgMjQ2IFExMDQgMjI4IDEyNiAyMjggTDI3NCAyMjggUTI5NiAyMjggMjk2IDI0NiBaIiBmaWxsPSIjYTg4MDJmIi8+PHBhdGggZD0iTTEyNiAyMzAgUTE4NiAyMTYgMjAwIDE0MiBRMjE0IDIxNiAyNzQgMjMwIFoiIGZpbGw9InVybCgjZ29sZCkiLz48cGF0aCBkPSJNMTU4IDIyMiBRMTg0IDIwOCAxOTQgMTY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZDYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMzQiIHI9IjEwIiBmaWxsPSJ1cmwoI2dvbGQpIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRlYWQ4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjUiPjxwYXRoIGQ9Ik0xNzYgMTE4IFExNjggMTAwIDE4MCA4NCIvPjxwYXRoIGQ9Ik0yMDAgMTEyIFExOTIgOTIgMjA0IDcyIi8+PHBhdGggZD0iTTIyNCAxMTggUTIxNiAxMDAgMjI4IDg0Ii8+PC9nPjx0ZXh0IHg9IjIwMCIgeT0iMjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMmExYTBjIj5ZSjwvdGV4dD48dGV4dCBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZDhiMjVhIiBsZXR0ZXItc3BhY2luZz0iNSI+PHRleHRQYXRoIGhyZWY9IiNhcmNUb3AiIHN0YXJ0T2Zmc2V0PSI1MCUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkpFRERPVVInUyBUQUJMRTwvdGV4dFBhdGg+PC90ZXh0Pjx0ZXh0IGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZmlsbD0iI2Y0ZWFkOCIgbGV0dGVyLXNwYWNpbmc9IjUiPjx0ZXh0UGF0aCBocmVmPSIjYXJjQm90dG9tIiBzdGFydE9mZnNldD0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ZQUhZQSBKRURET1VSPC90ZXh0UGF0aD48L3RleHQ+PGNpcmNsZSBjeD0iNDYiIGN5PSIyMDAiIHI9IjMuNSIgZmlsbD0iI2Q4YjI1YSIvPjxjaXJjbGUgY3g9IjM1NCIgY3k9IjIwMCIgcj0iMy41IiBmaWxsPSIjZDhiMjVhIi8+PC9zdmc+Cg==" alt="Jeddour's Table"></div>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNzAlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTI0MTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjBiMDciLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YwZDk4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I5OGEyZSIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9ImFyY1RvcCIgZD0iTSA2MiAyMDAgQSAxMzggMTM4IDAgMCAxIDMzOCAyMDAiLz48cGF0aCBpZD0iYXJjQm90dG9tIiBkPSJNIDQwIDIwMCBBIDE2MCAxNjAgMCAwIDAgMzYwIDIwMCIvPjwvZGVmcz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE5MCIgZmlsbD0idXJsKCNiZykiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4YjI1YSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxMDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4YjI1YSIgb3BhY2l0eT0iLjM1Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI1MiIgcng9IjEwMCIgcnk9IjE0IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuNCIvPjxwYXRoIGQ9Ik0xMDQgMjQ2IFExMDQgMjI4IDEyNiAyMjggTDI3NCAyMjggUTI5NiAyMjggMjk2IDI0NiBaIiBmaWxsPSIjYTg4MDJmIi8+PHBhdGggZD0iTTEyNiAyMzAgUTE4NiAyMTYgMjAwIDE0MiBRMjE0IDIxNiAyNzQgMjMwIFoiIGZpbGw9InVybCgjZ29sZCkiLz48cGF0aCBkPSJNMTU4IDIyMiBRMTg0IDIwOCAxOTQgMTY4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZDYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMzQiIHI9IjEwIiBmaWxsPSJ1cmwoI2dvbGQpIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRlYWQ4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjUiPjxwYXRoIGQ9Ik0xNzYgMTE4IFExNjggMTAwIDE4MCA4NCIvPjxwYXRoIGQ9Ik0yMDAgMTEyIFExOTIgOTIgMjA0IDcyIi8+PHBhdGggZD0iTTIyNCAxMTggUTIxNiAxMDAgMjI4IDg0Ii8+PC9nPjx0ZXh0IHg9IjIwMCIgeT0iMjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMmExYTBjIj5ZSjwvdGV4dD48dGV4dCBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZDhiMjVhIiBsZXR0ZXItc3BhY2luZz0iNSI+PHRleHRQYXRoIGhyZWY9IiNhcmNUb3AiIHN0YXJ0T2Zmc2V0PSI1MCUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkpFRERPVVInUyBUQUJMRTwvdGV4dFBhdGg+PC90ZXh0Pjx0ZXh0IGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOSIgZmlsbD0iI2Y0ZWFkOCIgbGV0dGVyLXNwYWNpbmc9IjUiPjx0ZXh0UGF0aCBocmVmPSIjYXJjQm90dG9tIiBzdGFydE9mZnNldD0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ZQUhZQSBKRURET1VSPC90ZXh0UGF0aD48L3RleHQ+PGNpcmNsZSBjeD0iNDYiIGN5PSIyMDAiIHI9IjMuNSIgZmlsbD0iI2Q4YjI1YSIvPjxjaXJjbGUgY3g9IjM1NCIgY3k9IjIwMCIgcj0iMy41IiBmaWxsPSIjZDhiMjVhIi8+PC9zdmc+Cg==" alt="Jeddour's Table"><p id="txt"></p></header>
+<footer><button id="enter"></button><select id="lang"><option value="fr">FR</option><option value="en">EN</option><option value="ar">العربية</option></select></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+const PAYS = [["maroc","Maroc","ma"],["italie","Italie","it"],["france","France","fr"],["chine","Chine","cn"],["japon","Japon","jp"],["turquie","Turquie","tr"],["inde","Inde","in"],["mexique","Mexique","mx"]];
+const TXT = { fr:["Faites tourner la table et choisissez votre cuisine","Entrer"], en:["Spin the table and choose your cuisine","Enter"], ar:["أدر الطاولة واختر مطبخك","دخول"] };
+const $ = (id) => document.getElementById(id);
+let lang = TXT[localStorage.getItem("lang")] ? localStorage.getItem("lang") : "fr";
+function textes(){ $("txt").textContent = TXT[lang][0]; $("enter").textContent = TXT[lang][1]; $("lang").value = lang; }
+$("lang").onchange = (e) => { lang = e.target.value; localStorage.setItem("lang", lang); textes(); };
+const entrer = (id) => { location.href = "restaurant.html?lang=" + lang + (id ? "&c=" + id : ""); };
+$("enter").onclick = () => entrer();
+textes();
 
-// [id intro, code ISO du drapeau, emoji de secours, id dans restaurant.html]
-
-const PAYS = [
-  ["morocco","ma","🇲🇦","maroc"],
-  ["italy","it","🇮🇹","italie"],
-  ["france","fr","🇫🇷","france"],
-  ["china","cn","🇨🇳","chine"],
-  ["india","in","🇮🇳","inde"],
-  ["mexico","mx","🇲🇽","mexique"],
-  ["japan","jp","🇯🇵","japon"],
-  ["turkey","tr","🇹🇷","turquie"]
-];
-
-// ===== LANGUES =====
-
-const I18N = {
-  fr:{
-    label:"FR",
-    hint:"Touche le restaurant pour ouvrir la porte",
-    tag:"Cuisines du monde",
-    enter:"Entrer au restaurant",
-    morocco:"Maroc",
-    italy:"Italie",
-    france:"France",
-    china:"Chine",
-    india:"Inde",
-    mexico:"Mexique",
-    japan:"Japon",
-    turkey:"Turquie"
-  },
-
-  en:{
-    label:"EN",
-    hint:"Tap the restaurant to open the door",
-    tag:"Cuisines of the world",
-    enter:"Enter the restaurant",
-    morocco:"Morocco",
-    italy:"Italy",
-    france:"France",
-    china:"China",
-    india:"India",
-    mexico:"Mexico",
-    japan:"Japan",
-    turkey:"Turkey"
-  },
-
-  ar:{
-    label:"AR",
-    hint:"المس المطعم لفتح الباب",
-    tag:"مطابخ من العالم",
-    enter:"ادخل إلى المطعم",
-    morocco:"المغرب",
-    italy:"إيطاليا",
-    france:"فرنسا",
-    china:"الصين",
-    india:"الهند",
-    mexico:"المكسيك",
-    japan:"اليابان",
-    turkey:"تركيا"
-  }
-};
-
-let lang = localStorage.getItem("lang") || "fr";
-if (!I18N[lang]) lang = "fr";
-
-function applyLang(){
-
-  const t = I18N[lang];
-
-  document.documentElement.lang = lang;
-
-  document.getElementById("hint").textContent = t.hint;
-  document.getElementById("tag").textContent = t.tag;
-
-  const en = document.getElementById("enter");
-
-  en.textContent = t.enter;
-  en.href = "restaurant.html?lang=" + lang;
-
-  document.querySelectorAll(".c").forEach(function(a){
-
-    a.querySelector(".n").textContent = t[a.dataset.id];
-
-    a.href = "restaurant.html?c=" + a.dataset.rid + "&lang=" + lang + "#carte";
-
-  });
-
-  const dir = lang === "ar" ? "rtl" : "ltr";
-
-  ["hint","countries","enter"].forEach(function(id){
-    document.getElementById(id).dir = dir;
-  });
-
-  document.querySelectorAll("#lang button").forEach(function(b){
-    b.classList.toggle("on", b.dataset.l === lang);
-  });
-
-  localStorage.setItem("lang", lang);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0805);
+scene.fog = new THREE.Fog(0x0c0805, 18, 40);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+function taille(){
+  const a = innerWidth / innerHeight, k = Math.max(1, 1.45 / a);
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = a; camera.position.set(0, 11.5 * k, 14.5 * k); camera.lookAt(0, 1.9, 0);
+  camera.updateProjectionMatrix();
+  scene.fog.near = 19 * k; scene.fog.far = 42 * k;
 }
+addEventListener("resize", taille); taille();
 
-const langBox = document.getElementById("lang");
+function bois(base, rx, ry){
+  const c = document.createElement("canvas"); c.width = c.height = 1024;
+  const g = c.getContext("2d");
+  g.fillStyle = base; g.fillRect(0,0,1024,1024);
+  for (let i = 0; i < 900; i++){
+    const y = Math.random()*1024, f = Math.random()*6.28;
+    g.strokeStyle = Math.random() < .65 ? `rgba(25,10,3,${Math.random()*.3})` : `rgba(230,170,100,${Math.random()*.12})`;
+    g.lineWidth = Math.random()*3 + .5;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 32) g.lineTo(x, y + Math.sin(x/170 + f)*9 + Math.sin(y/40)*5);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+  return t;
+}
+const M = (o) => new THREE.MeshStandardMaterial(o);
+const plateau = M({ map:bois("#6e3d1e",1,1), roughness:.28, metalness:.08 });
+const chene = M({ map:bois("#4a2512",1,1), roughness:.45 });
+const velours = M({ color:0x5c1014, roughness:.95 });
+const porcelaine = M({ color:0xf3efe6, roughness:.15 });
+const or = M({ color:0xc9a45a, roughness:.25, metalness:.9 });
+const acier = M({ color:0xd8d8d8, roughness:.2, metalness:.9 });
+const verre = M({ color:0xffffff, roughness:.02, metalness:.2, transparent:true, opacity:.3 });
+function mesh(geo, mat, x, y, z, parent){
+  const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z);
+  m.castShadow = mat !== verre; m.receiveShadow = true; parent.add(m); return m;
+}
+const boite = (w,h,d,mat,x,y,z,p) => mesh(new THREE.BoxGeometry(w,h,d), mat, x,y,z,p);
+const cyl = (a,b,h,mat,x,y,z,p) => mesh(new THREE.CylinderGeometry(a,b,h,64), mat, x,y,z,p);
 
-Object.keys(I18N).forEach(function(l){
+const sol = mesh(new THREE.PlaneGeometry(80,80), M({ map:bois("#2a170c",8,8), roughness:.7 }), 0,0,0, scene);
+sol.rotation.x = -Math.PI/2;
+const table = new THREE.Group(); scene.add(table);
+cyl(4,3.9,.22, plateau, 0,2,0, table);
+const bord = mesh(new THREE.TorusGeometry(3.98,.07,16,128), chene, 0,2.05,0, table); bord.rotation.x = Math.PI/2;
+cyl(.45,.7,1.8, chene, 0,1,0, table);
+cyl(1.7,1.9,.18, chene, 0,.09,0, table);
 
-  const b = document.createElement("button");
-
-  b.textContent = I18N[l].label;
-  b.dataset.l = l;
-
-  b.onclick = function(){
-    lang = l;
-    applyLang();
-  };
-
-  langBox.appendChild(b);
-
+const cibles = [];
+function drapeau(nom, code){
+  const c = document.createElement("canvas"); c.width = 256; c.height = 220;
+  const g = c.getContext("2d");
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  function dessiner(img){
+    g.clearRect(0,0,256,220);
+    if (img) g.drawImage(img, 38, 6, 180, 120);
+    g.font = "44px Georgia"; g.textAlign = "center"; g.fillStyle = "#f7ecd4";
+    g.shadowColor = "#000"; g.shadowBlur = 12; g.fillText(nom, 128, 185);
+    t.needsUpdate = true;
+  }
+  dessiner();
+  const img = new Image(); img.crossOrigin = "anonymous";
+  img.onload = () => dessiner(img); img.src = `https://flagcdn.com/w320/${code}.png`;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, toneMapped:false }));
+  s.scale.set(1.25, 1.07, 1); return s;
+}
+PAYS.forEach(([id, nom, code], i) => {
+  const a = i * Math.PI / 4;
+  const chaise = new THREE.Group();
+  chaise.position.set(Math.sin(a)*4.9, 0, Math.cos(a)*4.9); chaise.rotation.y = a; table.add(chaise);
+  boite(1.35,.14,1.25, chene, 0,1.22,0, chaise);
+  boite(1.2,.16,1.1, velours, 0,1.36,0, chaise);
+  [-.57,.57].forEach((x) => {
+    cyl(.07,.05,1.2, chene, x,.6,-.52, chaise);
+    cyl(.08,.06,3, chene, x,1.5,.55, chaise);
+  });
+  boite(1.2,.95,.12, velours, 0,2.35,.55, chaise);
+  boite(1.3,.2,.16, chene, 0,2.95,.55, chaise);
+  const couvert = new THREE.Group();
+  couvert.position.set(Math.sin(a)*3.15, 2.11, Math.cos(a)*3.15); couvert.rotation.y = a; table.add(couvert);
+  cyl(.55,.45,.05, porcelaine, 0,.03,0, couvert);
+  const lisere = mesh(new THREE.TorusGeometry(.5,.012,8,64), or, 0,.06,0, couvert); lisere.rotation.x = Math.PI/2;
+  boite(.06,.02,.75, acier, -.72,.02,0, couvert);
+  boite(.06,.02,.75, acier, .72,.02,0, couvert);
+  cyl(.15,.1,.3, verre, .62,.42,-.55, couvert);
+  cyl(.02,.02,.27, verre, .62,.14,-.55, couvert);
+  cyl(.13,.13,.02, verre, .62,.01,-.55, couvert);
+  const carte = drapeau(nom, code);
+  carte.position.set(Math.sin(a)*2.1, 2.7, Math.cos(a)*2.1); table.add(carte);
+  [chaise, couvert, carte].forEach((o) => { o.userData.id = id; cibles.push(o); });
 });
 
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const scaler = document.getElementById("scaler");
-const box = document.getElementById("stageBox");
-const resto = document.getElementById("resto");
-
-let opened = false;
-
-/* ---- taille adaptée à l'écran ---- */
-
-function fit(){
-
-  const s = Math.min(1.15, (innerWidth - 16) / 640);
-
-  scaler.style.setProperty("--s", s);
-
-  box.style.height = (440 * s * 1.07) + "px";
-
-}
-
-fit();
-addEventListener("resize", fit);
-
-/* ---- canvas: étoiles + fumée + étincelles ---- */
-
-const cv = document.getElementById("fx");
-const ctx = cv.getContext("2d");
-
-let W, H, stars = [], smoke = [], embers = [];
-
-function size(){
-
-  W = cv.width = innerWidth;
-  H = cv.height = innerHeight;
-
-  stars = Array.from({length:130}, () => ({
-    x:Math.random()*W,
-    y:Math.random()*H*0.6,
-    r:Math.random()*1.4+.3,
-    t:Math.random()*6
-  }));
-
-}
-
-size();
-addEventListener("resize", size);
-
-function spawnSmoke(){
-
-  const r = document.getElementById("chimney").getBoundingClientRect();
-
-  smoke.push({
-    x:r.left+r.width/2+(Math.random()-.5)*8,
-    y:r.top+2,
-    vx:(Math.random()-.5)*.25+.12,
-    vy:-(.55+Math.random()*.6),
-    r:7+Math.random()*5,
-    age:0,
-    life:260+Math.random()*80,
-    seed:Math.random()*10
-  });
-
-}
-
-function spawnEmber(fromDoor){
-
-  let x,y;
-
-  if(fromDoor){
-
-    const d = document.getElementById("doorway").getBoundingClientRect();
-
-    x = d.left+d.width/2+(Math.random()-.5)*d.width;
-    y = d.top+d.height*(.35+Math.random()*.6);
-
-  }else{
-
-    const r = document.getElementById("chimney").getBoundingClientRect();
-
-    x = r.left+r.width/2;
-    y = r.top;
-
-  }
-
-  embers.push({
-    x,y,
-    vx:(Math.random()-.5)*.9,
-    vy:-(.4+Math.random()*1.3),
-    r:1+Math.random()*1.6,
-    age:0,
-    life:90+Math.random()*70
-  });
-
-}
-
-let tick = 0;
-
-function frame(t){
-
-  ctx.clearRect(0,0,W,H);
-
-  // étoiles
-
-  for(const s of stars){
-
-    ctx.globalAlpha = .35+.65*Math.abs(Math.sin(t/900+s.t));
-    ctx.fillStyle = "#fff";
-
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,7);
-    ctx.fill();
-
-  }
-
-  // fumée
-
-  tick++;
-
-  const rate = opened ? 1 : 2;
-
-  if(tick%rate===0 && smoke.length<260) spawnSmoke();
-
-  for(let i=smoke.length-1;i>=0;i--){
-
-    const p = smoke[i];
-
-    p.age++;
-    p.x += p.vx+Math.sin(p.age*.02+p.seed)*.3+p.age*.0012;
-    p.y += p.vy;
-    p.r += .34;
-
-    const k = p.age/p.life;
-
-    if(k>=1){
-      smoke.splice(i,1);
-      continue;
-    }
-
-    const a = .26*(1-k)*Math.min(1,p.age/18);
-
-    const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
-
-    g.addColorStop(0,"rgba(215,205,195,"+a+")");
-    g.addColorStop(1,"rgba(215,205,195,0)");
-
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = g;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,7);
-    ctx.fill();
-
-  }
-
-  // étincelles
-
-  ctx.globalCompositeOperation = "lighter";
-
-  if(tick%12===0) spawnEmber(false);
-  if(opened && tick%3===0) spawnEmber(true);
-
-  for(let i=embers.length-1;i>=0;i--){
-
-    const e = embers[i];
-
-    e.age++;
-    e.x += e.vx+Math.sin(e.age*.1)*.3;
-    e.y += e.vy;
-
-    const k = e.age/e.life;
-
-    if(k>=1){
-      embers.splice(i,1);
-      continue;
-    }
-
-    ctx.globalAlpha = 1-k;
-    ctx.fillStyle = "#ffb84a";
-
-    ctx.beginPath();
-    ctx.arc(e.x,e.y,e.r,0,7);
-    ctx.fill();
-
-  }
-
-  ctx.globalCompositeOperation = "source-over";
-  ctx.globalAlpha = 1;
-
-  requestAnimationFrame(frame);
-
-}
-
-requestAnimationFrame(frame);
-
-/* ---- au clic: caméra, porte, lumière, pays qui sortent ---- */
-
-applyLang();
-
-resto.addEventListener("click",function(){
-
-  if(opened) return;
-
-  opened = true;
-
-  document.getElementById("hint").style.opacity = 0;
-
-  scaler.classList.add("zoom","on");
-  resto.classList.add("opened");
-
-  setTimeout(function(){
-
-    const wrap = document.getElementById("countries");
-
-    const door = document.getElementById("doorway").getBoundingClientRect();
-
-    const cx = door.left+door.width/2;
-    const cy = door.top+door.height/2;
-
-    PAYS.forEach(function(p,i){
-
-      const a = document.createElement("a");
-
-      a.className = "c";
-      a.dataset.id = p[0];
-      a.dataset.rid = p[3];
-
-      a.innerHTML =
-        '<img src="https://flagcdn.com/w80/'+p[1]+'.png" alt="" width="56" height="38">' +
-        '<span class="n"></span>';
-
-      a.querySelector("img").onerror = function(){
-
-        this.outerHTML = '<span style="font-size:38px">'+p[2]+'</span>';
-
-      };
-
-      wrap.appendChild(a);
-
-      const r = a.getBoundingClientRect();
-
-      const dx = cx-(r.left+r.width/2);
-      const dy = cy-(r.top+r.height/2);
-
-      a.animate(
-        [
-          {
-            transform:"translate("+dx+"px,"+dy+"px) scale(.15) rotate(-25deg)",
-            opacity:0
-          },
-          {
-            transform:"none",
-            opacity:1
-          }
-        ],
-        {
-          duration:reduce?1:900,
-          delay:reduce?0:i*170,
-          easing:"cubic-bezier(.2,.9,.3,1.15)",
-          fill:"backwards"
-        }
-      );
-
-    });
-
-    applyLang();
-
-    setTimeout(function(){
-
-      wrap.scrollIntoView({
-        behavior:reduce?"auto":"smooth",
-        block:"center"
-      });
-
-    },reduce?0:500);
-
-    setTimeout(function(){
-
-      document.getElementById("enter").style.display="inline-block";
-
-    },reduce?0:PAYS.length*170+900);
-
-  },reduce?0:1100);
-
+const flammes = [];
+[[0,0,1],[-.55,.3,.75],[.5,-.35,.6]].forEach(([x,z,h]) => {
+  cyl(.22,.26,.08, or, x,2.15,z, table);
+  cyl(.09,.09,h, porcelaine, x,2.19+h/2,z, table);
+  const f = mesh(new THREE.SphereGeometry(.07,16,16), new THREE.MeshBasicMaterial({ color:0xffc163 }), x,2.3+h,z, table);
+  f.scale.y = 1.9; f.castShadow = false; flammes.push(f);
 });
+const bougie = new THREE.PointLight(0xff9a3c, .9, 12, 2); bougie.position.set(0,3.7,0); scene.add(bougie);
+scene.add(new THREE.HemisphereLight(0xfff0dd, 0x1a0e06, .45));
+const lampe = new THREE.SpotLight(0xffe2b8, 1.3, 40, .62, .7);
+lampe.position.set(3,13,5); lampe.castShadow = true; lampe.shadow.mapSize.set(2048,2048); lampe.shadow.bias = -.0004;
+scene.add(lampe);
 
+let drag = false, x0 = 0, chemin = 0, vitesse = 0;
+const el = renderer.domElement, rayon = new THREE.Raycaster(), souris = new THREE.Vector2();
+function touche(e){
+  souris.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  rayon.setFromCamera(souris, camera);
+  const h = rayon.intersectObjects(cibles, true)[0];
+  if (!h) return null;
+  let o = h.object; while (o && !o.userData.id) o = o.parent;
+  return o && o.userData.id;
+}
+el.addEventListener("pointerdown", (e) => { drag = true; x0 = e.clientX; chemin = 0; vitesse = 0; el.setPointerCapture(e.pointerId); });
+el.addEventListener("pointermove", (e) => {
+  if (!drag) { el.style.cursor = touche(e) ? "pointer" : "grab"; return; }
+  const dx = e.clientX - x0; x0 = e.clientX; chemin += Math.abs(dx);
+  vitesse = dx * .006; table.rotation.y += vitesse;
+});
+el.addEventListener("pointerup", (e) => { drag = false; const id = chemin < 8 && touche(e); if (id) entrer(id); });
+el.addEventListener("pointercancel", () => { drag = false; });
+el.addEventListener("wheel", (e) => { e.preventDefault(); vitesse = e.deltaY * .0004; }, { passive:false });
+renderer.setAnimationLoop((t) => {
+  if (!drag) { table.rotation.y += vitesse + .0012; vitesse *= .95; }
+  bougie.intensity = .9 + Math.sin(t/90)*.06 + Math.random()*.05;
+  flammes.forEach((f, i) => { f.scale.y = 1.9 + Math.sin(t/110 + i*2)*.25; });
+  renderer.render(scene, camera);
+});
 </script>
 </body>
 </html>

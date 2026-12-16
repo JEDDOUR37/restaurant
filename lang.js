@@ -94,6 +94,7 @@
 
   /* ---------- PLATS, CHOIX (types), DESCRIPTIONS, HISTOIRES, BOISSONS ---------- */
   Object.assign(T, {
+    "Réserver une table": ["Book a table", "احجز طاولة"],
     // pub
     "Notre équipe vous accueille": ["Our team welcomes you", "فريقنا في استقبالكم"],
     "Des plats faits maison, servis avec le sourire.": ["Homemade dishes, served with a smile.", "أطباق منزلية تُقدَّم بابتسامة."],

@@ -188,6 +188,75 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 [dir="rtl"] .pub-slide{text-align:right}
 [dir="rtl"] .pub-dots{right:auto;left:16px}
 [dir="rtl"] .pub-badge{left:auto;right:14px}
+
+/* ===== Page plus grande + nouveau fond ===== */
+.pub-slide img{object-position:center 30%}
+html { font-size: 18px; }
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(216,178,90,.10), transparent 45%),
+    radial-gradient(ellipse at 85% 100%, rgba(193,39,45,.10), transparent 45%),
+    linear-gradient(45deg, rgba(216,178,90,.045) 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(-45deg, rgba(216,178,90,.045) 1px, transparent 1px) 0 0/44px 44px,
+    #120c08;
+  background-attachment: fixed;
+}
+.bloc { max-width: 1250px; }
+#carte { max-width: 1350px; }
+.pub { max-width: 1250px; height: 420px; }
+.contact-grid { max-width: 1250px; }
+.bloc h2, footer h2 { font-size: 2.4rem; }
+
+/* ===== Hero (Jeddour's Table) ===== */
+.hero2 {
+  min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding: 5rem 1rem;
+  border-bottom: 1px solid rgba(216,178,90,.3);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(216,178,90,.30), transparent 60%),
+    radial-gradient(ellipse at 50% 110%, rgba(193,39,45,.25), transparent 60%),
+    linear-gradient(#1b110b, #120c08);
+}
+.hero2::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(45deg, rgba(216,178,90,.10) 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(-45deg, rgba(216,178,90,.10) 1px, transparent 1px) 0 0/44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.hero2 > * { position: relative; }
+.hero-logo { width: 150px; margin-bottom: 1rem; filter: drop-shadow(0 0 25px rgba(216,178,90,.5)); animation: float 4s ease-in-out infinite; }
+.hero2 h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: 4px;
+  background: linear-gradient(#f6e3a1, #c9a041); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(216,178,90,.35));
+}
+.hero2 p { font-size: 1.4rem; margin: 1rem 0 2rem; opacity: .9; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.btn-ghost { background: transparent; border: 2px solid #d8b25a; color: #d8b25a; }
+.btn-ghost:hover { background: #d8b25a; color: #2a1a0c; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  .pub { height: 260px; }
+  .hero2 { min-height: 75vh; }
+  .hero-logo { width: 110px; }
+}
+
+/* ===== Hero : grande image de fond ===== */
+.hero2 { min-height: 92vh; background-color: #120c08; }
+.hero2::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(18,12,8,.55) 0%, rgba(18,12,8,.35) 40%, rgba(18,12,8,.95) 100%),
+    radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.6) 100%),
+    url("photos/hero.jpg") center / cover no-repeat;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+.hero2::before { z-index: 1; }
+.hero2 > * { z-index: 2; }
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.12); } }
 </style>
 </head>
 <body>
@@ -208,9 +277,13 @@ input, select, textarea { padding: .6rem; border-radius: 8px; border: 1px solid 
 </header>
 
 <section class="hero2" id="top">
+  <img class="hero-logo" id="heroLogo" alt="Logo">
   <h1>Jeddour's Table</h1>
   <p>8 cuisines du monde, une seule table.</p>
-  <a href="#carte" class="btn">Voir le menu</a>
+  <div class="hero-btns">
+    <a href="#carte" class="btn">Voir le menu</a>
+    <a href="#reservation" class="btn btn-ghost">Réserver une table</a>
+  </div>
 </section>
 
 <section class="bloc" id="carte">
@@ -675,6 +748,8 @@ const PUB = [
   dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.i); start(); }));
   start();
 })();
+
+$("heroLogo").src = document.querySelector(".brand .logo").src;
 
 renderCart();
 </script>

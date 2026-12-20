@@ -6,9 +6,11 @@
 <title>Jeddour's Table</title>
 <style>
 body{margin:0;overflow:hidden;background:#0c0805;font-family:Georgia,serif;color:#f4ead8;text-align:center}
-canvas{display:block;touch-action:none;cursor:grab}
-header,footer{position:fixed;left:0;right:0;pointer-events:none;text-shadow:0 2px 10px #000}
-header{top:1.5vh}footer{bottom:3vh;display:flex;gap:.8rem;justify-content:center}
+html,body{width:100%;height:100%;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:0;right:0;z-index:2;pointer-events:none;text-shadow:0 2px 10px #000}
+header{top:1.5vh}footer{bottom:3vh;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+header p{padding:0 1rem}
 header img{width:min(17vh,150px);filter:drop-shadow(0 0 18px #d8b25a80)}
 p{margin:.3rem 0}
 button,select{pointer-events:auto;font:inherit;padding:.7rem 1.6rem;border:1px solid #c9a45a;border-radius:4px;background:rgba(20,12,7,.85);color:#e8cd8a;cursor:pointer}
@@ -46,8 +48,8 @@ scene.background = new THREE.Color(0x0c0805);
 scene.fog = new THREE.Fog(0x0c0805, 18, 40);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 function taille(){
-  const a = innerWidth / innerHeight, k = Math.max(1, 1.45 / a);
-  renderer.setSize(innerWidth, innerHeight);
+  const a = innerWidth / innerHeight, k = Math.max(1, 0.97 / a);
+  renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = a; camera.position.set(0, 11.5 * k, 14.5 * k); camera.lookAt(0, 1.9, 0);
   camera.updateProjectionMatrix();
   scene.fog.near = 19 * k; scene.fog.far = 42 * k;

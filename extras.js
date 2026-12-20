@@ -233,3 +233,85 @@
   };
   afficher();
 })();
+
+/* ===== Format telephone ===== */
+document.head.insertAdjacentHTML("beforeend", `<style>
+@media (max-device-width: 760px), (max-width: 760px) {
+  html { font-size: 15px; overflow-x: hidden; max-width: 100%; }
+  body { overflow-x: hidden; max-width: 100%; }
+  img, iframe, video { max-width: 100%; }
+  .plat { grid-template-columns: 1fr; }
+  .plat:nth-child(even) .photo { order: 0; }
+  .banner { flex-direction: column; text-align: center; }
+  .banner .chef { margin-left: 0; width: 100%; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero2 h1 { letter-spacing: 1px; font-size: 2.6rem; }
+  .nav nav { flex-wrap: wrap; }
+
+  /* barre du haut : logo + panier, liens qui défilent dessous */
+  .nav { flex-wrap: wrap; gap: .4rem .6rem; padding: .5rem .8rem; }
+  .brand { font-size: 1rem; }
+  .brand img { width: 34px; }
+  .nav nav { display: contents; }
+  .nav nav a { order: 5; font-size: .9rem; padding: .25rem .1rem; white-space: nowrap; }
+  .nav nav select { order: 2; margin-left: auto; padding: .35rem; }
+  .nav .cartbtn { order: 3; padding: .45rem .8rem; }
+
+  .hero2 { min-height: 70vh; padding: 3rem 1rem; }
+  .hero2 p { font-size: 1.05rem; }
+  .hero-btns { flex-direction: column; width: 100%; max-width: 280px; }
+  .hero-btns .btn { text-align: center; }
+
+  .bloc { padding: 2rem .8rem; }
+  .bloc h2, footer h2 { font-size: 1.8rem; }
+
+  /* pays : une rangée qui défile sur le côté */
+  .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: .5rem; margin: .8rem -.8rem 1rem; padding-left: .8rem; padding-right: .8rem; }
+  .tab { flex: 0 0 auto; white-space: nowrap; }
+
+  .banner { padding: 1rem; }
+  .banner h3 { font-size: 1.7rem; }
+  .banner > img { width: 90px; }
+  .banner .chef { padding: .8rem; }
+  .banner .chef img, .chefemoji { width: 110px; height: 110px; font-size: 3.5rem; }
+
+  .plat h3 { font-size: 1.4rem; }
+  .txt { padding: 1.1rem; }
+  .photo { min-height: 200px; }
+  .types .type { font-size: .85rem; }
+  .bas { gap: .6rem; }
+  .bas button { padding: .65rem 1.1rem; }
+
+  .drinks-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .drink-card { padding: .7rem; }
+  .drink-photo { height: 100px; }
+
+  .pub { height: 230px; }
+  .pub-txt { padding: 1rem; }
+  .pub-txt h3 { font-size: 1.2rem; }
+
+  #platJour { flex-direction: column; align-items: stretch; text-align: center; }
+  #platJour .btn { width: 100%; }
+
+  .drawer { width: 100vw; padding: 1rem; }
+  input, select, textarea { font-size: 16px; }   /* évite le zoom automatique sur iPhone */
+  .btn, button.btn, .cartbtn { min-height: 44px; }
+
+  /* boutons flottants plus petits, ronds */
+  #rouletteBtn, #passBtn { left: 12px; padding: 0; width: 46px; height: 46px; font-size: 0; display: flex; align-items: center; justify-content: center; }
+  #rouletteBtn { bottom: 14px; }
+  #passBtn { bottom: 70px; font-size: 0; }
+  #rouletteBtn::before { content: "🎲"; font-size: 1.4rem; }
+  #passBtn::before { content: "🛂"; font-size: 1.3rem; }
+  .extra-box { padding: 1.4rem 1rem; }
+  #passGrid { grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+
+  .contact-map { height: 220px; }
+  .avis-item { max-width: 100%; }
+}
+</style>`);
+(() => {
+  let m = document.querySelector('meta[name="viewport"]');
+  if (!m) { m = document.createElement("meta"); m.name = "viewport"; document.head.appendChild(m); }
+  m.content = "width=device-width, initial-scale=1";
+})();

@@ -200,7 +200,6 @@
     <div id="avisListe"></div>
   </section>`);
   let note = 0, liste = [];
-  try { liste = JSON.parse(localStorage.getItem("avis")) || []; } catch (e) {}
   const allumer = (n) => document.querySelectorAll("#stars button")
     .forEach((b) => b.classList.toggle("on", +b.dataset.n <= n));
   function afficher() {
@@ -225,13 +224,24 @@
   $("avisForm").onsubmit = (e) => {
     e.preventDefault();
     if (!note) { $("avisMsg").textContent = "Choisissez d'abord les étoiles ⭐"; return; }
-    liste.push({ nom: $("avisNom").value, texte: $("avisTexte").value, note });
-    try { localStorage.setItem("avis", JSON.stringify(liste)); } catch (err) {}
+    const avis = { nom: $("avisNom").value, texte: $("avisTexte").value, note };
     e.target.reset(); note = 0; allumer(0);
-    $("avisMsg").textContent = "Merci pour votre avis !";
-    afficher();
+    fetch("/api/avis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(avis)
+    })
+      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        liste.push(avis);
+        afficher();
+        $("avisMsg").textContent = "Merci pour votre avis !";
+      })
+      .catch(() => { $("avisMsg").textContent = "Erreur : avis non envoyé, réessayez."; });
   };
   afficher();
+  fetch("/api/avis").then((r) => r.json()).then((l) => { liste = l; afficher(); }).catch(() => {});
 })();
 
 /* ===== Format telephone ===== */
@@ -315,3 +325,35 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   if (!m) { m = document.createElement("meta"); m.name = "viewport"; document.head.appendChild(m); }
   m.content = "width=device-width, initial-scale=1";
 })();
+
+/* ===== Envoi des commandes au serveur ===== */
+$("orderForm").addEventListener("submit", () => {
+  const articles = Object.keys(cart).map((k) => {
+    const p = find(k);
+    return { nom: p.nom, prix: p.prix, qte: cart[k] };
+  });
+  if (!articles.length) return;
+  const sub = subtotal();
+  const total = Math.round((sub - getDiscount(sub)) * 100) / 100;
+  fetch("/api/commandes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nom: $("oNom").value, tel: $("oTel").value, adresse: $("oAdr").value,
+      articles, total, promo: typeof promoCode !== "undefined" ? promoCode : ""
+    })
+  }).catch(() => {});
+}, true);
+
+/* ===== Envoi des réservations au serveur ===== */
+$("resaForm").addEventListener("submit", () => {
+  fetch("/api/reservations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nom: $("rNom").value, tel: $("rTel").value,
+      date: $("rDate").value, heure: $("rHeure").value,
+      personnes: $("rPers").value, occasion: $("rOcc").value
+    })
+  }).catch(() => {});
+}, true);

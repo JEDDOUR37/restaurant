@@ -1,0 +1,41 @@
+[
+  {
+    "id": "679780",
+    "date": "2026-12-20T15:14:39.782Z",
+    "nom": "YAHYA",
+    "tel": "0643326298",
+    "adresse": "CASA",
+    "articles": [
+      {
+        "nom": "Tajine — Agneau aux pruneaux",
+        "prix": 90,
+        "qte": 1
+      }
+    ],
+    "total": 81,
+    "promo": "YAHYA10",
+    "statut": "nouvelle"
+  },
+  {
+    "id": "054750",
+    "date": "2026-12-21T06:54:14.750Z",
+    "nom": "YAHYA",
+    "tel": "0643326298",
+    "adresse": "casa",
+    "articles": [
+      {
+        "nom": "Fanta",
+        "prix": 12,
+        "qte": 1
+      },
+      {
+        "nom": "Café noir / café au lait",
+        "prix": 12,
+        "qte": 1
+      }
+    ],
+    "total": 24,
+    "promo": "",
+    "statut": "nouvelle"
+  }
+]

@@ -1,10 +1,11 @@
 {
   "name": "restaurannnnt",
   "version": "1.0.0",
-  "description": "",
+  "description": "<p align=\"center\">\r   <img src=\"img/logo.svg\" alt=\"Logo Jeddour's Table\" width=\"180\">\r </p>",
   "main": "extras.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,8 @@
   },
   "homepage": "https://github.com/JEDDOUR37/restaurant#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
   }
 }

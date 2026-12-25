@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Admin</title>
+<style>
+body{font-family:Georgia,serif;background:#120c08;color:#f4ead8;padding:20px}
+h1,h2{color:#d8b25a}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #5a4523;padding:8px;text-align:left}
+input,button,select{padding:8px;margin:2px}
+</style></head><body>
+<h1>Administration</h1>
+<div id="login"><input id="pw" type="password" placeholder="Password"><button id="go">Log in</button></div>
+<p id="msg"></p>
+<div id="panel" hidden>
+<button id="refresh">Refresh</button>
+<h2>Orders</h2><table id="orders"></table>
+<h2>Reservations</h2><table id="resas"></table>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let token = "";
+async function api(url, method, body) {
+  const res = await fetch(url, { method: method || "GET",
+    headers: { "Content-Type": "application/json", Authorization: token },
+    body: body && JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message);
+  return data;
+}
+function fill(table, heads, rows, type, choices) {
+  table.innerHTML = "";
+  const h = table.insertRow();
+  heads.forEach(t => h.insertCell().textContent = t);
+  rows.forEach(({ id, cells, status }) => {
+    const tr = table.insertRow();
+    cells.forEach(t => tr.insertCell().textContent = t);
+    const select = document.createElement("select");
+    [...new Set([status, ...choices])].forEach(c => select.add(new Option(c, c)));
+    select.onchange = async () => {
+      try { await api("/api/admin/" + type + "/" + id, "PATCH", { status: select.value }); $("msg").textContent = "Status updated"; }
+      catch (e) { $("msg").textContent = e.message; }
+      load();
+    };
+    tr.insertCell().append(select);
+  });
+}
+async function load() {
+  const d = await api("/api/admin/data");
+  fill($("orders"), ["Ref", "Client", "Tel", "Items", "Total", "Status"],
+    d.orders.map(o => ({ id: o._id, status: o.status,
+      cells: [o.reference, o.name, o.phone, o.items.map(i => i.qty + " x " + i.name).join(", "), o.total + " DH"] })),
+    "orders", ["Received", "Preparing", "Ready", "Delivered"]);
+  fill($("resas"), ["Client", "Tel", "Date", "Time", "Guests", "Status"],
+    d.reservations.map(r => ({ id: r._id, status: r.status,
+      cells: [r.name, r.phone, r.date, r.time, r.guests] })),
+    "reservations", ["Confirmed", "Cancelled"]);
+}
+$("go").onclick = async () => {
+  try {
+    token = (await api("/api/admin/login", "POST", { password: $("pw").value })).token;
+    $("login").hidden = true; $("panel").hidden = false; $("msg").textContent = "";
+    await load();
+  } catch (e) { $("msg").textContent = e.message; }
+};
+$("refresh").onclick = load;
+</script></body></html>

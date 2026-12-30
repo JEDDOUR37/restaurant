@@ -4,7 +4,7 @@
 
 <h1 align="center">Jeddour's Table 🍽️</h1>
 
-<p align="center">World cuisines, online ordering and table reservations.</p>
+<p align="center">World kitchen, online ordering and table reservations.</p>
 
 ## 📖 Overview
 
@@ -14,7 +14,7 @@
 
 ### Home and menu
 - Animated opening and 3D table (Three.js)
-- 8 cuisines: Morocco, Italy, France, China, Japan, Turkey, India, Mexico
+- 8 kitchen: Morocco, Italy, France, China, Japan, Turkey, India, Mexico
 - Dish variants and stories, drinks, allergen badges, famous chefs
 
 ### Ordering
